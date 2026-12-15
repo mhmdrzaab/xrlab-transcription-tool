@@ -1,0 +1,14 @@
+.venv/
+models/
+sessions/
+diagnostics/
+__pycache__/
+*.pyc
+.pytest_cache/
+settings.json
+settings_ui_demo.json
+assets/generated/
+*.lnk
+# Test audio is generated locally: setup.bat (smoke) and `python -m tools.gen_test_audio` (corpus)
+tests/data/**/*.wav
+docs/ui/

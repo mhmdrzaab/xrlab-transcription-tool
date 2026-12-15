@@ -1,0 +1,154 @@
+[
+ {
+  "pair": "de>en",
+  "engine": "opus-mt-de-en",
+  "chrF": 77.6,
+  "chrF_by_category": {
+   "conversational": 50.4,
+   "long": 80.7,
+   "normal": 75.4,
+   "numbers": 71.3,
+   "technical": 90.9
+  },
+  "latency_s": {
+   "n": 30,
+   "p50": 0.037,
+   "p90": 0.071,
+   "p99": 0.079,
+   "max": 0.079
+  },
+  "vram_gb": 0.29,
+  "samples": [
+   [
+    "Wir beginnen heute mit der Untersuchung des Raumes.",
+    "We're starting the investigation of space today."
+   ],
+   [
+    "Das Mikrofon nimmt mit achtundvierzig Kilohertz auf.",
+    "The microphone records at forty-eight kilohertz."
+   ],
+   [
+    "Der Termin ist am dritten März um vierzehn Uhr dreißig.",
+    "The date is March 3rd at fourteen thirty."
+   ],
+   [
+    "Obwohl die Messung mehrere Stunden gedauert hat, konnten wir keine nennenswerten Unterschiede zwischen den beiden Räumen feststellen.",
+    "Although the measurement took several hours, we could not detect any significant differences between the two rooms."
+   ]
+  ]
+ },
+ {
+  "pair": "de>en",
+  "engine": "nllb-200-distilled-600M",
+  "chrF": 76.1,
+  "chrF_by_category": {
+   "conversational": 39.8,
+   "long": 80.7,
+   "normal": 79.3,
+   "numbers": 79.9,
+   "technical": 79.7
+  },
+  "latency_s": {
+   "n": 30,
+   "p50": 0.131,
+   "p90": 0.222,
+   "p99": 0.274,
+   "max": 0.275
+  },
+  "vram_gb": 1.25,
+  "samples": [
+   [
+    "Wir beginnen heute mit der Untersuchung des Raumes.",
+    "We're going to start examining the room today."
+   ],
+   [
+    "Das Mikrofon nimmt mit achtundvierzig Kilohertz auf.",
+    "The microphone is recording at 48 kHz."
+   ],
+   [
+    "Der Termin ist am dritten März um vierzehn Uhr dreißig.",
+    "The appointment is on the third day of March at 14.30."
+   ],
+   [
+    "Obwohl die Messung mehrere Stunden gedauert hat, konnten wir keine nennenswerten Unterschiede zwischen den beiden Räumen feststellen.",
+    "Although the measurement took several hours, we were unable to detect any significant differences between the two rooms."
+   ]
+  ]
+ },
+ {
+  "pair": "en>de",
+  "engine": "opus-mt-en-de",
+  "chrF": 77.9,
+  "chrF_by_category": {
+   "conversational": 63.3,
+   "long": 77.8,
+   "normal": 75.3,
+   "numbers": 81.9,
+   "technical": 84.7
+  },
+  "latency_s": {
+   "n": 30,
+   "p50": 0.035,
+   "p90": 0.061,
+   "p99": 0.076,
+   "max": 0.077
+  },
+  "vram_gb": 0.16,
+  "samples": [
+   [
+    "We are starting the examination of the room today.",
+    "Wir beginnen heute mit der Untersuchung des Raumes."
+   ],
+   [
+    "The microphone records at forty-eight kilohertz.",
+    "Das Mikrofon nimmt bei 48 Kilohertz auf."
+   ],
+   [
+    "The appointment is on the third of March at two thirty in the afternoon.",
+    "Der Termin ist am dritten März um zwei dreißig Uhr nachmittags."
+   ],
+   [
+    "Although the measurement took several hours, we could not find any significant differences between the two rooms.",
+    "Obwohl die Messung mehrere Stunden dauerte, konnten wir keine signifikanten Unterschiede zwischen den beiden Räumen finden."
+   ]
+  ]
+ },
+ {
+  "pair": "en>de",
+  "engine": "nllb-200-distilled-600M",
+  "chrF": 74.9,
+  "chrF_by_category": {
+   "conversational": 64.0,
+   "long": 76.7,
+   "normal": 74.3,
+   "numbers": 72.0,
+   "technical": 79.2
+  },
+  "latency_s": {
+   "n": 30,
+   "p50": 0.135,
+   "p90": 0.24,
+   "p99": 0.35,
+   "max": 0.354
+  },
+  "vram_gb": 1.25,
+  "samples": [
+   [
+    "We are starting the examination of the room today.",
+    "Wir beginnen heute mit der Untersuchung des Raumes."
+   ],
+   [
+    "The microphone records at forty-eight kilohertz.",
+    "Das Mikrofon nimmt 48 Kilohertz auf."
+   ],
+   [
+    "The appointment is on the third of March at two thirty in the afternoon.",
+    "Der Termin ist am 3. März um zwei Uhr dreißig am Nachmittag."
+   ],
+   [
+    "Although the measurement took several hours, we could not find any significant differences between the two rooms.",
+    "Obwohl die Messung mehrere Stunden dauerte, konnten wir keine deutlichen Unterschiede zwischen den beiden Räumen feststellen."
+   ]
+  ]
+ }
+]

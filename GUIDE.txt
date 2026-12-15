@@ -1,0 +1,125 @@
+XR+LAB Transcription Tool - Quick Guide
+=======================================
+
+Offline live speech-to-text and translation (German <-> English and more).
+Everything runs on your own PC. No internet needed after the first launch.
+This is a raw/early version - feedback is welcome.
+
+
+WHAT YOU NEED
+-------------
+1. Windows 10 or 11, 64-bit.
+2. An NVIDIA graphics card (GPU) with a current driver. The speech engine runs on the GPU only;
+   there is no CPU fallback. 8 GB of video memory or more is recommended.
+3. Python 3.11 (64-bit), installed once. Nothing else is downloaded.
+   Open PowerShell and run:
+       winget install -e --id Python.Python.3.11 --scope user
+   (or get "Windows installer (64-bit)" from https://www.python.org/downloads/release/python-3119/)
+4. About 10 GB of free disk space (the speech and translation models are included in this folder).
+
+
+INSTALL (2 minutes)
+-------------------
+1. Unzip the whole archive to a normal folder, e.g.  C:\Apps\XR+LAB Transcription Tool
+   (Keep the folder together. Do not move single files out of it. Avoid very long paths.)
+2. Double-click  setup.bat
+   It connects the folder to your Python 3.11, puts a shortcut with the app icon on your Desktop
+   and runs a short self-check. If it ends without "FAIL", you are ready.
+   (If the unzip tool asks whether to trust files from the internet, allow it.)
+
+
+START
+-----
+- Double-click the Desktop shortcut "XR+LAB Transcription Tool", or start.bat in the folder.
+- First start can take up to a minute while the models load into the GPU.
+
+
+USING THE APP
+-------------
+- F8            start / stop the session
+- F11           audience view in full screen (put it on the projector / second screen)
+- Input tab     choose the audio source for each speaker:
+                  * a microphone (or one channel of a multi-channel receiver),
+                  * one program (e.g. a browser or video call - Windows program audio),
+                  * or system audio (everything except this app).
+- Language      set the spoken language and the translation target (or leave "auto").
+- Appearance    theme, colours, text size and font for the audience view.
+                Your own fonts: copy .ttf / .otf files into  assets\fonts\custom\
+- Session tab   "Remote control" shows a QR code. Scan it with a phone/tablet on the SAME Wi-Fi
+                to start/stop and watch the session remotely. It is off by default.
+
+Every session is saved in the  sessions\  folder (created automatically), one folder per session:
+  transcript\   text per language, bilingual text, .srt subtitles, json
+  audio\        one WAV per speaker (if recording is enabled)
+  data\         crash-safe master record and log
+Your settings are stored in  settings.json  next to the app and are created on first use.
+
+
+TROUBLESHOOTING
+---------------
+- "Python 3.11 is not installed": install it (step 3 above) and start again.
+- Window does not open: run  start.bat --diagnostic  and read the output in the console window.
+- No microphone / program listed: check Windows Settings > Privacy > Microphone, then restart the app.
+- Out of GPU memory: close other GPU-heavy programs (games, video editors).
+- Moving the app to another folder or PC: copy the whole folder, then run setup.bat there again.
+
+
+========================================================================
+راهنمای سریع - ابزار XR+LAB Transcription Tool
+========================================================================
+
+تبدیل گفتار به متن و ترجمه‌ی زنده، به‌صورت کاملاً آفلاین (آلمانی <-> انگلیسی و زبان‌های دیگر).
+همه‌چیز روی کامپیوتر خودتان اجرا می‌شود و به اینترنت نیاز ندارد.
+این یک نسخه‌ی اولیه است؛ نظر و بازخورد شما ارزشمند است.
+
+
+پیش‌نیازها
+----------
+۱. ویندوز ۱۰ یا ۱۱ (۶۴ بیتی).
+۲. کارت گرافیک NVIDIA با درایور به‌روز. موتور تشخیص گفتار فقط روی GPU اجرا می‌شود (بدون حالت CPU).
+   حداقل ۸ گیگابایت حافظه‌ی گرافیکی پیشنهاد می‌شود.
+۳. پایتون 3.11 (۶۴ بیتی) - فقط یک بار نصب شود. چیز دیگری دانلود نمی‌شود.
+   در PowerShell این دستور را اجرا کنید:
+       winget install -e --id Python.Python.3.11 --scope user
+۴. حدود ۱۰ گیگابایت فضای خالی (مدل‌ها داخل همین پوشه هستند).
+
+
+نصب (حدود ۲ دقیقه)
+------------------
+۱. فایل زیپ را کامل در یک پوشه‌ی معمولی از حالت فشرده خارج کنید، مثلاً:
+       C:\Apps\XR+LAB Transcription Tool
+   (پوشه را یکپارچه نگه دارید و مسیر خیلی طولانی انتخاب نکنید.)
+۲. روی  setup.bat  دو بار کلیک کنید.
+   این فایل پوشه را به پایتون شما وصل می‌کند، یک میان‌بر با آیکون برنامه روی دسکتاپ می‌سازد
+   و یک بررسی کوتاه انجام می‌دهد. اگر در پایان FAIL نبود، آماده‌اید.
+
+
+اجرا
+----
+- میان‌بر روی دسکتاپ، یا فایل  start.bat  داخل پوشه.
+- اجرای اول تا یک دقیقه طول می‌کشد تا مدل‌ها روی GPU بارگذاری شوند.
+
+
+طرز استفاده
+-----------
+- F8     شروع / توقف نشست
+- F11    نمایش تمام‌صفحه‌ی مخصوص مخاطبان (روی پروژکتور یا مانیتور دوم)
+- تب Input  منبع صدای هر گوینده را انتخاب کنید: میکروفون (یا یک کانال از گیرنده‌ی چندکاناله)،
+            یک برنامه‌ی مشخص (مثلاً مرورگر یا تماس تصویری)، یا صدای کل سیستم.
+- زبان     زبان گفتاری و زبان ترجمه را تعیین کنید (یا روی auto بگذارید).
+- Appearance  تم، رنگ، اندازه و فونت نمایش مخاطبان. فونت دلخواه: فایل ttf/otf را در
+            assets\fonts\custom\ کپی کنید.
+- تب Session  بخش Remote control یک QR نشان می‌دهد؛ با گوشی/تبلت که به همان Wi-Fi وصل است
+            اسکن کنید تا از راه دور شروع/توقف کنید. به‌صورت پیش‌فرض خاموش است.
+
+هر نشست در پوشه‌ی  sessions  ذخیره می‌شود (خودکار ساخته می‌شود): متن‌ها، زیرنویس srt،
+فایل صوتی هر گوینده (اگر ضبط روشن باشد) و لاگ.
+
+
+عیب‌یابی
+--------
+- پیام «Python 3.11 is not installed»: پایتون را نصب کنید (مرحله ۳) و دوباره اجرا کنید.
+- پنجره باز نمی‌شود: دستور  start.bat --diagnostic  را اجرا کنید و خروجی را بخوانید.
+- میکروفون دیده نمی‌شود: در تنظیمات ویندوز > Privacy > Microphone دسترسی را بررسی کنید.
+- کمبود حافظه‌ی GPU: برنامه‌های سنگین گرافیکی را ببندید.
+- جابه‌جایی به پوشه یا کامپیوتر دیگر: کل پوشه را کپی کنید و دوباره setup.bat را اجرا کنید.

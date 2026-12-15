@@ -1,0 +1,24 @@
+[
+ {
+  "suite": "switch",
+  "pass": true,
+  "languages": [
+   "de",
+   "de",
+   "de",
+   "de",
+   "de",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en",
+   "en"
+  ],
+  "model_reloaded": false,
+  "translations_ok": true,
+  "duplicates": [],
+  "session": "C:\\Users\\mhmdr\\Desktop\\Speech to Text\\sessions\\2026-11-12_01-38-39"
+ }
+]

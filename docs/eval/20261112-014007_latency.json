@@ -1,0 +1,84 @@
+[
+ {
+  "suite": "latency",
+  "file": "monologue_de_1.wav",
+  "lang": "de",
+  "target": "en",
+  "preview_latency_s": {
+   "n": 49,
+   "p50": 0.447,
+   "p90": 0.576,
+   "p99": 1.213,
+   "max": 1.372
+  },
+  "final_latency_s": {
+   "n": 5,
+   "p50": 1.708,
+   "p90": 1.973,
+   "p99": 2.036,
+   "max": 2.043
+  },
+  "translation_latency_s": {
+   "translation_latency_s.de>en": {
+    "n": 5,
+    "p50": 0.091,
+    "p90": 0.351,
+    "p99": 0.42,
+    "max": 0.427
+   }
+  },
+  "tier1_decode_s": {
+   "n": 49,
+   "p50": 0.335,
+   "p90": 0.439,
+   "p99": 1.085,
+   "max": 1.224
+  },
+  "tier2_decode_s": {
+   "n": 9,
+   "p50": 0.932,
+   "p90": 1.082,
+   "p99": 1.159,
+   "max": 1.167
+  },
+  "counters": {
+   "tier1.snapshots_superseded": 242,
+   "rejected.tier1.logprob": 1,
+   "segmenter.chunks": 9,
+   "tier2.chunks": 9,
+   "reconcile.dropped_words": 4,
+   "final.segments": 5,
+   "translation.ok.de>en": 5,
+   "rejected.tier1.too_short": 3
+  },
+  "segments": 5,
+  "provisional_events": 49,
+  "translations": [
+   [
+    "Die Ergebnisse der letzten Messreihe zeigen deutlich, dass sich die Temperatur im Raum über den Tag hinweg kaum verändert, obwohl die Sonne am Nachmittag direkt auf die Fenster scheint und die Luft draußen spürbar wärmer wird.",
+    "The results of the last series of measurements clearly show that the temperature in the room hardly changes over the day, although the sun shines directly on the windows in the afternoon and the air gets noticeably warmer outside.",
+    "ok"
+   ],
+   [
+    "Wir vermuten deshalb, dass die Wände aus Stein die Wärme speichern und erst in der Nacht langsam wieder abgeben.",
+    "We therefore suspect that the walls of stone store the heat and release slowly only at night.",
+    "ok"
+   ],
+   [
+    "was für die Bewohner im Sommer ein großer Vorteil ist.",
+    "which is a great advantage for the inhabitants in the summer.",
+    "ok"
+   ],
+   [
+    "Bevor wir jedoch endgültige Schlüsse ziehen, sollten wir die Sensoren an anderen Stellen anbringen und die Messung über mehrere Wochen wiederholen, damit zufällige Schwankungen keine Rolle mehr spielen.",
+    "Before we draw any final conclusions, however, we should place the sensors elsewhere and repeat the measurement over several weeks so that random fluctuations no longer matter.",
+    "ok"
+   ],
+   [
+    "Außerdem möchte ich vorschlagen, dass wir die Daten jeden Abend sichern und in einer gemeinsamen Tabelle festhalten, damit alle Beteiligten jederzeit den aktuellen Stand nachvollziehen können.",
+    "I would also like to suggest that we secure the data every evening and keep it in a common table so that all those involved can understand the current situation at any time.",
+    "ok"
+   ]
+  ]
+ }
+]

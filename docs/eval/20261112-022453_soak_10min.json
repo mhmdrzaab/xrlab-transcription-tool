@@ -1,0 +1,335 @@
+{
+ "minutes": 10.0,
+ "lang": "en",
+ "target": "de",
+ "trend_per_hour": {
+  "rss_mb": 80.0517772600551,
+  "vram_mb": -0.04252907347392504,
+  "final_p50": 2.506037837343046,
+  "final_p90": 4.187946033682221,
+  "preview_p50": 0.7880261863007264
+ },
+ "latency_total": {
+  "tier1_decode_s": {
+   "n": 425,
+   "p50": 0.281,
+   "p90": 0.47,
+   "p99": 1.079,
+   "max": 1.355
+  },
+  "preview_latency_s": {
+   "n": 425,
+   "p50": 0.38,
+   "p90": 0.553,
+   "p99": 1.132,
+   "max": 1.495
+  },
+  "tier2_decode_s": {
+   "n": 77,
+   "p50": 0.899,
+   "p90": 1.2,
+   "p99": 1.478,
+   "max": 1.518
+  },
+  "tier2_rtf": {
+   "n": 77,
+   "p50": 0.151,
+   "p90": 0.224,
+   "p99": 0.274,
+   "max": 0.282
+  },
+  "final_latency_s": {
+   "n": 67,
+   "p50": 1.53,
+   "p90": 2.976,
+   "p99": 3.314,
+   "max": 3.426
+  },
+  "translation_compute_s.en>de": {
+   "n": 67,
+   "p50": 0.053,
+   "p90": 0.156,
+   "p99": 0.491,
+   "max": 0.632
+  },
+  "translation_latency_s.en>de": {
+   "n": 67,
+   "p50": 0.052,
+   "p90": 0.157,
+   "p99": 0.492,
+   "max": 0.634
+  }
+ },
+ "counters": {
+  "tier1.snapshots_superseded": 1962,
+  "rejected.tier1.implausible_rate": 15,
+  "segmenter.chunks": 77,
+  "tier2.chunks": 77,
+  "final.segments": 67,
+  "writer.records": 134,
+  "translation.ok.en>de": 67,
+  "reconcile.dropped_words": 18,
+  "rejected.tier1.edge_word_no_vad": 43,
+  "rejected.tier2.edge_word_no_vad": 7,
+  "rejected.tier1.too_short": 5,
+  "rejected.tier1.logprob": 3
+ },
+ "rss_first_last": [
+  1280.0,
+  1306.9
+ ],
+ "vram_first_last": [
+  6439.8,
+  6439.8
+ ],
+ "samples": [
+  {
+   "t": 30.0,
+   "rss_mb": 1280.0,
+   "vram_mb": 6439.8,
+   "final_p50": 1.51,
+   "final_p90": 1.521,
+   "preview_p50": 0.335,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 3
+  },
+  {
+   "t": 60.1,
+   "rss_mb": 1301.8,
+   "vram_mb": 6439.8,
+   "final_p50": 1.484,
+   "final_p90": 2.417,
+   "preview_p50": 0.385,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 6
+  },
+  {
+   "t": 90.1,
+   "rss_mb": 1302.9,
+   "vram_mb": 6439.8,
+   "final_p50": 1.506,
+   "final_p90": 2.527,
+   "preview_p50": 0.313,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 10
+  },
+  {
+   "t": 120.1,
+   "rss_mb": 1302.9,
+   "vram_mb": 6439.8,
+   "final_p50": 1.478,
+   "final_p90": 2.267,
+   "preview_p50": 0.357,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 13
+  },
+  {
+   "t": 150.1,
+   "rss_mb": 1304.5,
+   "vram_mb": 6503.8,
+   "final_p50": 1.816,
+   "final_p90": 2.736,
+   "preview_p50": 0.35,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 16
+  },
+  {
+   "t": 180.1,
+   "rss_mb": 1303.0,
+   "vram_mb": 6439.8,
+   "final_p50": 1.678,
+   "final_p90": 2.609,
+   "preview_p50": 0.468,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 20
+  },
+  {
+   "t": 210.1,
+   "rss_mb": 1303.4,
+   "vram_mb": 6439.8,
+   "final_p50": 1.508,
+   "final_p90": 1.524,
+   "preview_p50": 0.353,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 22
+  },
+  {
+   "t": 240.1,
+   "rss_mb": 1303.7,
+   "vram_mb": 6439.8,
+   "final_p50": 1.988,
+   "final_p90": 3.182,
+   "preview_p50": 0.436,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 27
+  },
+  {
+   "t": 270.1,
+   "rss_mb": 1304.0,
+   "vram_mb": 6439.8,
+   "final_p50": 1.394,
+   "final_p90": 1.476,
+   "preview_p50": 0.35,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 29
+  },
+  {
+   "t": 300.1,
+   "rss_mb": 1306.1,
+   "vram_mb": 6631.8,
+   "final_p50": 2.595,
+   "final_p90": 3.107,
+   "preview_p50": 0.425,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 33
+  },
+  {
+   "t": 330.1,
+   "rss_mb": 1305.6,
+   "vram_mb": 6439.8,
+   "final_p50": 1.626,
+   "final_p90": 1.745,
+   "preview_p50": 0.34,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 35
+  },
+  {
+   "t": 360.1,
+   "rss_mb": 1307.2,
+   "vram_mb": 6503.8,
+   "final_p50": 1.833,
+   "final_p90": 2.634,
+   "preview_p50": 0.425,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 39
+  },
+  {
+   "t": 390.1,
+   "rss_mb": 1307.2,
+   "vram_mb": 6503.8,
+   "final_p50": 2.237,
+   "final_p90": 2.795,
+   "preview_p50": 0.429,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 41
+  },
+  {
+   "t": 420.1,
+   "rss_mb": 1306.8,
+   "vram_mb": 6439.8,
+   "final_p50": 1.48,
+   "final_p90": 2.436,
+   "preview_p50": 0.356,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 46
+  },
+  {
+   "t": 450.1,
+   "rss_mb": 1306.8,
+   "vram_mb": 6439.8,
+   "final_p50": 2.611,
+   "final_p90": 3.113,
+   "preview_p50": 0.538,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 48
+  },
+  {
+   "t": 480.2,
+   "rss_mb": 1306.8,
+   "vram_mb": 6439.8,
+   "final_p50": 1.489,
+   "final_p90": 2.549,
+   "preview_p50": 0.355,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 52
+  },
+  {
+   "t": 510.2,
+   "rss_mb": 1306.8,
+   "vram_mb": 6439.8,
+   "final_p50": 2.093,
+   "final_p90": 2.723,
+   "preview_p50": 0.611,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 55
+  },
+  {
+   "t": 540.2,
+   "rss_mb": 1306.9,
+   "vram_mb": 6439.8,
+   "final_p50": 1.481,
+   "final_p90": 2.688,
+   "preview_p50": 0.366,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 59
+  },
+  {
+   "t": 570.2,
+   "rss_mb": 1306.9,
+   "vram_mb": 6439.8,
+   "final_p50": 1.784,
+   "final_p90": 2.686,
+   "preview_p50": 0.461,
+   "q_audio": 0,
+   "q_tier2": 0,
+   "q_translate": 0,
+   "overflows": {},
+   "segments": 62
+  }
+ ],
+ "session": "C:\\Users\\mhmdr\\Desktop\\Speech to Text\\sessions\\2026-11-12_02-14-47"
+}

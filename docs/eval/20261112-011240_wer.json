@@ -1,0 +1,22 @@
+[
+ {
+  "suite": "wer",
+  "dir": "tests\\data\\synthetic\\en",
+  "lang": "en",
+  "synthetic": true,
+  "files": [
+   {
+    "file": "monologue_en_1.wav",
+    "wer": 0.0076,
+    "cer": 0.008,
+    "segments": 6,
+    "duplicate_ngrams": [],
+    "gaps_over_1_2s": [],
+    "chunks": 8,
+    "reconcile_dropped_words": 4,
+    "rejections": {},
+    "rtf_p50": 0.23
+   }
+  ]
+ }
+]

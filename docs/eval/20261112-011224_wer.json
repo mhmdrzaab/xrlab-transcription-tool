@@ -1,0 +1,59 @@
+[
+ {
+  "suite": "wer",
+  "dir": "tests\\data\\synthetic\\de",
+  "lang": "de",
+  "synthetic": true,
+  "files": [
+   {
+    "file": "monologue_de_1.wav",
+    "wer": 0.0168,
+    "cer": 0.0116,
+    "segments": 6,
+    "duplicate_ngrams": [],
+    "gaps_over_1_2s": [],
+    "chunks": 9,
+    "reconcile_dropped_words": 7,
+    "rejections": {},
+    "rtf_p50": 0.191
+   },
+   {
+    "file": "monologue_de_2.wav",
+    "wer": 0.0213,
+    "cer": 0.0158,
+    "segments": 5,
+    "duplicate_ngrams": [],
+    "gaps_over_1_2s": [],
+    "chunks": 9,
+    "reconcile_dropped_words": 3,
+    "rejections": {
+     "tier2.implausible_rate": 1
+    },
+    "rtf_p50": 0.228
+   },
+   {
+    "file": "monologue_de_5min.wav",
+    "wer": 0.0141,
+    "cer": 0.0108,
+    "segments": 44,
+    "duplicate_ngrams": [],
+    "gaps_over_1_2s": [
+     1.76,
+     1.75,
+     1.78,
+     1.74,
+     1.76,
+     1.74,
+     1.77
+    ],
+    "chunks": 72,
+    "reconcile_dropped_words": 33,
+    "rejections": {
+     "tier2.no_speech": 3,
+     "tier2.implausible_rate": 1
+    },
+    "rtf_p50": 0.227
+   }
+  ]
+ }
+]

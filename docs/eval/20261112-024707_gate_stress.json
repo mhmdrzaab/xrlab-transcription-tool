@@ -1,0 +1,59 @@
+[
+ {
+  "suite": "gate_stress",
+  "pass": true,
+  "modes": {
+   "real_vad": {
+    "chunks": 96,
+    "whisper_produced_text": 96,
+    "accepted": [],
+    "rejected_by_reason": {
+     "no_speech": 96
+    },
+    "rejected_texts_sample": [
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020"
+    ]
+   },
+   "vad_fooled": {
+    "chunks": 96,
+    "whisper_produced_text": 96,
+    "accepted": [],
+    "rejected_by_reason": {
+     "artifact_phrase": 31,
+     "no_speech": 65
+    },
+    "rejected_texts_sample": [
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020"
+    ]
+   }
+  }
+ }
+]

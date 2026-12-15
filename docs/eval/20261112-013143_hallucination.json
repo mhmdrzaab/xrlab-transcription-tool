@@ -1,0 +1,75 @@
+[
+ {
+  "suite": "hallucination",
+  "pass": true,
+  "runs": [
+   {
+    "file": "borderline_pink_2min.wav",
+    "lang": "de",
+    "canonical": 0,
+    "provisional_events": 0,
+    "problems": [],
+    "last_texts": [],
+    "rejections": {}
+   },
+   {
+    "file": "speechlike_noise_2min.wav",
+    "lang": "de",
+    "canonical": 0,
+    "provisional_events": 0,
+    "problems": [],
+    "last_texts": [],
+    "rejections": {}
+   },
+   {
+    "file": "trailing_off_de.wav",
+    "lang": "de",
+    "canonical": 5,
+    "provisional_events": 0,
+    "problems": [],
+    "last_texts": [
+     "was für die Bewohner im Sommer ein großer Vorteil ist.",
+     "Bevor wir jedoch endgültige Schlüsse ziehen, sollten wir die Sensoren an anderen Stellen anbringen und die Messung über mehrere Wochen wiederholen, damit zufällige Schwankungen keine Rolle mehr spielen.",
+     "Außerdem möchte ich vorschlagen, dass wir die Daten jeden Abend sichern und in einer gemeinsamen Tabelle festhalten."
+    ],
+    "rejections": {
+     "tier2.edge_word_no_vad": 1,
+     "tier2.implausible_rate": 1
+    }
+   },
+   {
+    "file": "borderline_pink_2min.wav",
+    "lang": "en",
+    "canonical": 0,
+    "provisional_events": 0,
+    "problems": [],
+    "last_texts": [],
+    "rejections": {}
+   },
+   {
+    "file": "speechlike_noise_2min.wav",
+    "lang": "en",
+    "canonical": 0,
+    "provisional_events": 0,
+    "problems": [],
+    "last_texts": [],
+    "rejections": {}
+   },
+   {
+    "file": "trailing_off_en.wav",
+    "lang": "en",
+    "canonical": 6,
+    "provisional_events": 0,
+    "problems": [],
+    "last_texts": [
+     "which is a great advantage for the people living there in summer.",
+     "Before we draw any final conclusions, however, we should mount the sensors in other places and repeat the measurement over several weeks, so that random fluctuations no longer matter.",
+     "would also like to suggest that we back up the data every evening and record it in a shared table, so that everyone"
+    ],
+    "rejections": {
+     "tier2.edge_word_no_vad": 3
+    }
+   }
+  ]
+ }
+]

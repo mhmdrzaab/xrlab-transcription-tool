@@ -1,0 +1,922 @@
+{
+ "file": "C:\\Users\\mhmdr\\Documents\\Codex\\2026-11-02\\read\\outputs\\German-Dual-Channel-Test\\CALLHOME-German-stereo.wav",
+ "lang": "de",
+ "channels": [
+  {
+   "channel": 1,
+   "duration_s": 240.0,
+   "pipeline_words": 111,
+   "plain_whisper_words": 203,
+   "pipeline_segments": 14,
+   "duplicate_ngrams": [],
+   "rejections": {
+    "rejected.vad.too_short": 7,
+    "segmenter.chunks": 20,
+    "rejected.tier2.edge_word_no_vad": 3,
+    "tier2.chunks": 20,
+    "final.segments": 14,
+    "writer.records": 28,
+    "translation.ok.de>en": 13,
+    "rejected.tier2.too_short": 3,
+    "rejected.tier2.implausible_rate": 7,
+    "reconcile.dropped_words": 0,
+    "rejected.translation.translation_repetition": 1,
+    "translation.failed.de>en": 1,
+    "rejected.tier2.no_speech": 1
+   },
+   "rejected": [
+    {
+     "time": "2026-11-12T02:29:37",
+     "reason": "too_short",
+     "stage": "vad",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 3.424,
+     "audio_s": 0.672,
+     "text": "",
+     "speech_ms": 224.0
+    },
+    {
+     "time": "2026-11-12T02:29:37",
+     "reason": "too_short",
+     "stage": "vad",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 22.72,
+     "audio_s": 0.672,
+     "text": "",
+     "speech_ms": 224.0
+    },
+    {
+     "time": "2026-11-12T02:29:38",
+     "reason": "too_short",
+     "stage": "vad",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 31.744,
+     "audio_s": 0.8,
+     "text": "",
+     "speech_ms": 224.0
+    },
+    {
+     "time": "2026-11-12T02:29:38",
+     "reason": "too_short",
+     "stage": "vad",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 136.672,
+     "audio_s": 0.512,
+     "text": "",
+     "speech_ms": 64.0
+    },
+    {
+     "time": "2026-11-12T02:29:39",
+     "reason": "too_short",
+     "stage": "vad",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 154.784,
+     "audio_s": 0.48,
+     "text": "",
+     "speech_ms": 32.0
+    },
+    {
+     "time": "2026-11-12T02:29:39",
+     "reason": "too_short",
+     "stage": "vad",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 221.888,
+     "audio_s": 0.64,
+     "text": "",
+     "speech_ms": 192.0
+    },
+    {
+     "time": "2026-11-12T02:29:39",
+     "reason": "too_short",
+     "stage": "vad",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 223.68,
+     "audio_s": 0.48,
+     "text": "",
+     "speech_ms": 32.0
+    },
+    {
+     "time": "2026-11-12T02:30:26",
+     "reason": "edge_word_no_vad",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 13.408,
+     "audio_s": 0.14,
+     "text": "Ich",
+     "word_vad": [
+      0.208
+     ]
+    },
+    {
+     "time": "2026-11-12T02:30:35",
+     "reason": "too_short",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 32.992,
+     "audio_s": 0.44,
+     "text": "Ja, ja.",
+     "avg_logprob": -0.2924,
+     "no_speech_prob": 0.2705,
+     "compression_ratio": 0.4667,
+     "speech_ms": 64.0,
+     "vad_mean": 0.2218
+    },
+    {
+     "time": "2026-11-12T02:30:41",
+     "reason": "implausible_rate",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 44.992,
+     "audio_s": 1.54,
+     "text": "Wenn ich ihn mehr hatte, habe er das schon erschossen.",
+     "avg_logprob": -0.363,
+     "no_speech_prob": 0.4614,
+     "compression_ratio": 0.9474,
+     "speech_ms": 608.0,
+     "vad_mean": 0.4516
+    },
+    {
+     "time": "2026-11-12T02:30:43",
+     "reason": "implausible_rate",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 57.504,
+     "audio_s": 1.76,
+     "text": "Mente, du hast sonst nichts verzeihnt.",
+     "avg_logprob": -0.406,
+     "no_speech_prob": 0.2184,
+     "compression_ratio": 0.8636,
+     "speech_ms": 640.0,
+     "vad_mean": 0.3625
+    },
+    {
+     "time": "2026-11-12T02:30:44",
+     "reason": "edge_word_no_vad",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 68.96,
+     "audio_s": 0.08,
+     "text": "Kein",
+     "word_vad": [
+      0.279
+     ]
+    },
+    {
+     "time": "2026-11-12T02:30:45",
+     "reason": "implausible_rate",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 91.424,
+     "audio_s": 2.52,
+     "text": "Ist es nicht schlecht für den Cholesterinspiegel oder sowas?",
+     "avg_logprob": -0.0911,
+     "no_speech_prob": 0.1931,
+     "compression_ratio": 0.9104,
+     "speech_ms": 544.0,
+     "vad_mean": 0.3471
+    },
+    {
+     "time": "2026-11-12T02:30:46",
+     "reason": "too_short",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 113.824,
+     "audio_s": 0.36,
+     "text": "Alles Gute.",
+     "avg_logprob": -0.4001,
+     "no_speech_prob": 0.3186,
+     "compression_ratio": 0.5789,
+     "speech_ms": 96.0,
+     "vad_mean": 0.2854
+    },
+    {
+     "time": "2026-11-12T02:30:47",
+     "reason": "implausible_rate",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 163.456,
+     "audio_s": 2.54,
+     "text": "Ja, wenn du sagst für Männer, dann wird er wohl für Frauen anders sein.",
+     "avg_logprob": -0.1254,
+     "no_speech_prob": 0.0053,
+     "compression_ratio": 0.961,
+     "speech_ms": 1280.0,
+     "vad_mean": 0.4696
+    },
+    {
+     "time": "2026-11-12T02:30:49",
+     "reason": "implausible_rate",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 189.088,
+     "audio_s": 3.48,
+     "text": "Ich habe jetzt gleich, dadurch, dass ich das Titel vom Gespräch ja nicht zahlen muss,",
+     "avg_logprob": -0.2096,
+     "no_speech_prob": 0.1948,
+     "compression_ratio": 1.1919,
+     "speech_ms": 1664.0,
+     "vad_mean": 0.4422
+    },
+    {
+     "time": "2026-11-12T02:30:51",
+     "reason": "implausible_rate",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 197.248,
+     "audio_s": 0.54,
+     "text": "Das war's.",
+     "avg_logprob": -0.5519,
+     "no_speech_prob": 0.3132,
+     "compression_ratio": 0.5556,
+     "speech_ms": 256.0,
+     "vad_mean": 0.3685
+    },
+    {
+     "time": "2026-11-12T02:30:53",
+     "reason": "too_short",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 202.24,
+     "audio_s": 0.6,
+     "text": "Mittags.",
+     "avg_logprob": -0.5837,
+     "no_speech_prob": 0.2749,
+     "compression_ratio": 0.5,
+     "speech_ms": 320.0,
+     "vad_mean": 0.5002
+    },
+    {
+     "time": "2026-11-12T02:30:54",
+     "reason": "edge_word_no_vad",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 207.264,
+     "audio_s": 0.12,
+     "text": "Ich",
+     "word_vad": [
+      0.159
+     ]
+    },
+    {
+     "time": "2026-11-12T02:30:59",
+     "reason": "implausible_rate",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 229.86,
+     "audio_s": 1.26,
+     "text": "Um vier, dann ist es bei euch.",
+     "avg_logprob": -0.1231,
+     "no_speech_prob": 0.0279,
+     "compression_ratio": 1.2059,
+     "speech_ms": 800.0,
+     "vad_mean": 0.6452
+    },
+    {
+     "time": "2026-11-12T02:30:59",
+     "reason": "translation_repetition",
+     "stage": "translation",
+     "mic_id": 0,
+     "language": "de>en",
+     "stream_start": 225.28,
+     "audio_s": 0.0,
+     "text": "Or I'll just have to call in the afternoon, about half past half past half past half past half past four.",
+     "source_text": "Oder ich muss halt nachmittags anrufen, so um halb fünf oder so rum in die Kante oder vier."
+    },
+    {
+     "time": "2026-11-12T02:31:01",
+     "reason": "no_speech",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 233.824,
+     "audio_s": 0.76,
+     "text": "Mhm, und dann?",
+     "avg_logprob": -0.5444,
+     "no_speech_prob": 0.7949,
+     "compression_ratio": 0.6364,
+     "speech_ms": 384.0,
+     "vad_mean": 0.4908
+    }
+   ],
+   "pipeline_text": [
+    [
+     13.5,
+     "glaube nicht.",
+     "I don't think so."
+    ],
+    [
+     14.0,
+     "Ich glaube, wir sollen ganz normal sprechen.",
+     "I think we're supposed to speak normally."
+    ],
+    [
+     69.0,
+     "Pflaumenkuchen.",
+     "Plum pie."
+    ],
+    [
+     168.9,
+     "Vielleicht noch niedriger.",
+     "Maybe even lower."
+    ],
+    [
+     192.7,
+     "habe ich das gleich ausgenutzt.",
+     "I took advantage of that right away."
+    ],
+    [
+     194.1,
+     "genutzt und vormittags angerufen.",
+     "used and called in the morning."
+    ],
+    [
+     199.1,
+     "Weil jetzt haben wir bei uns halt so 10 vor 12.",
+     "Because now we've got 10 to 12."
+    ],
+    [
+     203.7,
+     "Und man merkt schon ziemlich den Unterschied.",
+     "And you'll notice the difference."
+    ],
+    [
+     207.4,
+     "glaube, bis 1 Uhr ist es ziemlich teuer zu telefonieren.",
+     "I think it's pretty expensive to make phone calls until 1:00."
+    ],
+    [
+     210.2,
+     "Und dann ab 9 Uhr abends wird es noch ein ganzes Stück billiger.",
+     "And then from 9 o'clock in the evening it will be a whole lot cheaper."
+    ],
+    [
+     216.0,
+     "halt nachts telefoniere, dann kann ich ja erst um 2 Uhr nachts anrufen, weißt du, weil dann ist es bei euch 8.",
+     "I can't call until 2:00 a.m., you know, 'cause then it's 8."
+    ],
+    [
+     225.3,
+     "Oder ich muss halt nachmittags anrufen, so um halb fünf oder so rum in die Kante oder vier.",
+     null
+    ],
+    [
+     230.8,
+     "bei euch zählen.",
+     "count with you."
+    ],
+    [
+     231.5,
+     "Das geht halt auch noch.",
+     "That's all right."
+    ]
+   ],
+   "plain_whisper_text": [
+    "Nein, ich glaube nicht. Ich glaube, wir sollen ganz normal sprechen.",
+    "Ich verstehe euch.",
+    "Ja, ja.",
+    "Echt?",
+    "Kein Eichhörnchen mehr,",
+    "da haben wir das schon erschossen.",
+    "Meinst du,",
+    "du hast sonst nichts zu erzählen?",
+    "Schade, kein Pflaumenkuchen.",
+    "Ist es nicht schlecht für den Cholesterinspiegel oder sowas?",
+    "Das geht ja.",
+    "Nicht schlecht.",
+    "Ach, wo ist denn da der Toleranzbereich?",
+    "Ja, wenn du sagst für Männer, dann wird er wohl für Frauen anders sein, ne?",
+    "Vielleicht noch niedriger.",
+    "Ja, ich habe jetzt gleich, dadurch, dass ich das Telefongespräch ja nicht zahlen muss,",
+    "habe ich das gleich ausgenutzt und vormittags angerufen.",
+    "Weißt du?",
+    "Weil jetzt haben wir bei uns halt so 10 vor 12 mittags.",
+    "Und man merkt schon ziemlich den Unterschied.",
+    "Ich glaube bis 1 Uhr ist es ziemlich teuer zu telefonieren und dann ab 9 Uhr abends wird es noch mal ein ganzes Stück billiger.",
+    "Aber dann, wenn ich halt nachts telefoniere, dann kann ich ja erst um 2 Uhr nachts anrufen, weißt du, weil dann ist es bei euch 8.",
+    "Oder ich muss halt nachmittags anrufen, so um halb 5 oder so rum in die Kante oder 4.",
+    "Um 4 dann ist es bei euch 10, das geht halt auch noch.",
+    "Und dann..."
+   ],
+   "session": "C:\\Users\\mhmdr\\Desktop\\Speech to Text\\sessions\\2026-11-12_02-29-30"
+  },
+  {
+   "channel": 2,
+   "duration_s": 240.0,
+   "pipeline_words": 395,
+   "plain_whisper_words": 401,
+   "pipeline_segments": 51,
+   "duplicate_ngrams": [
+    "heute mittag"
+   ],
+   "rejections": {
+    "mic0.clipped_frames": 5,
+    "segmenter.chunks": 46,
+    "rejected.vad.too_short": 4,
+    "tier2.chunks": 46,
+    "final.segments": 51,
+    "writer.records": 102,
+    "translation.ok.de>en": 51,
+    "reconcile.dropped_words": 3,
+    "rejected.tier2.implausible_rate": 2,
+    "rejected.tier2.edge_word_no_vad": 3,
+    "rejected.tier2.too_short": 2,
+    "rejected.tier2.no_speech": 2
+   },
+   "rejected": [
+    {
+     "time": "2026-11-12T02:31:17",
+     "reason": "too_short",
+     "stage": "vad",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 14.176,
+     "audio_s": 0.608,
+     "text": "",
+     "speech_ms": 160.0
+    },
+    {
+     "time": "2026-11-12T02:31:18",
+     "reason": "too_short",
+     "stage": "vad",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 201.28,
+     "audio_s": 0.576,
+     "text": "",
+     "speech_ms": 128.0
+    },
+    {
+     "time": "2026-11-12T02:31:18",
+     "reason": "too_short",
+     "stage": "vad",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 210.208,
+     "audio_s": 0.8,
+     "text": "",
+     "speech_ms": 160.0
+    },
+    {
+     "time": "2026-11-12T02:31:19",
+     "reason": "too_short",
+     "stage": "vad",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 232.384,
+     "audio_s": 0.672,
+     "text": "",
+     "speech_ms": 224.0
+    },
+    {
+     "time": "2026-11-12T02:31:24",
+     "reason": "implausible_rate",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 32.384,
+     "audio_s": 1.48,
+     "text": "Ja, nee, das können wir nicht lassen.",
+     "avg_logprob": -0.2595,
+     "no_speech_prob": 0.3691,
+     "compression_ratio": 0.8261,
+     "speech_ms": 864.0,
+     "vad_mean": 0.5817
+    },
+    {
+     "time": "2026-11-12T02:31:29",
+     "reason": "edge_word_no_vad",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 47.168,
+     "audio_s": 0.18,
+     "text": "Ich",
+     "word_vad": [
+      0.245
+     ]
+    },
+    {
+     "time": "2026-11-12T02:31:39",
+     "reason": "too_short",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 86.56,
+     "audio_s": 0.48,
+     "text": "Ich hole.",
+     "avg_logprob": -0.6986,
+     "no_speech_prob": 0.4246,
+     "compression_ratio": 0.5294,
+     "speech_ms": 224.0,
+     "vad_mean": 0.4264
+    },
+    {
+     "time": "2026-11-12T02:31:44",
+     "reason": "edge_word_no_vad",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 102.176,
+     "audio_s": 0.24,
+     "text": "Ich",
+     "word_vad": [
+      0.225
+     ]
+    },
+    {
+     "time": "2026-11-12T02:32:04",
+     "reason": "implausible_rate",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 198.336,
+     "audio_s": 1.32,
+     "text": "Ach so, ist er jetzt bei euch?",
+     "avg_logprob": -0.1678,
+     "no_speech_prob": 0.4771,
+     "compression_ratio": 0.7895,
+     "speech_ms": 928.0,
+     "vad_mean": 0.5975
+    },
+    {
+     "time": "2026-11-12T02:32:05",
+     "reason": "too_short",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 202.208,
+     "audio_s": 0.54,
+     "text": "Auf Wiedersehen.",
+     "avg_logprob": -0.4046,
+     "no_speech_prob": 0.3428,
+     "compression_ratio": 0.6667,
+     "speech_ms": 128.0,
+     "vad_mean": 0.2418
+    },
+    {
+     "time": "2026-11-12T02:32:06",
+     "reason": "no_speech",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 203.232,
+     "audio_s": 0.7,
+     "text": "Vielen Dank.",
+     "avg_logprob": -0.6895,
+     "no_speech_prob": 0.8008,
+     "compression_ratio": 0.6,
+     "speech_ms": 416.0,
+     "vad_mean": 0.4877
+    },
+    {
+     "time": "2026-11-12T02:32:08",
+     "reason": "no_speech",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 229.664,
+     "audio_s": 0.72,
+     "text": "Vielen Dank.",
+     "avg_logprob": -0.3301,
+     "no_speech_prob": 0.9507,
+     "compression_ratio": 0.6,
+     "speech_ms": 256.0,
+     "vad_mean": 0.3585
+    },
+    {
+     "time": "2026-11-12T02:32:09",
+     "reason": "edge_word_no_vad",
+     "stage": "tier2",
+     "mic_id": 0,
+     "language": "de",
+     "stream_start": 234.304,
+     "audio_s": 0.2,
+     "text": "Ja,",
+     "word_vad": [
+      0.045
+     ]
+    }
+   ],
+   "pipeline_text": [
+    [
+     4.4,
+     "Nein, wir legen nicht auf.",
+     "No, we're not hanging up."
+    ],
+    [
+     6.9,
+     "Aber die sprach sehr deutlich.",
+     "But she spoke very clearly."
+    ],
+    [
+     10.5,
+     "Ja, müssen wir also auch so deutlich sprechen für den...",
+     "Yes, so we have to speak so clearly for the..."
+    ],
+    [
+     15.9,
+     "Na Sander, dann erzähle ich dir erstmal was, solange der Papa nicht dabei ist von uns.",
+     "Well, Sander, then I'll tell you what, as long as Dad's not there."
+    ],
+    [
+     21.3,
+     "Ah, er kommt schon.",
+     "Ah, he's coming."
+    ],
+    [
+     22.7,
+     "Ja, würdest du besser in den Hörer sprechen, damit es klarer ankommt und dass immer derjenige spricht, der...",
+     "Yeah, you'd better talk to the listener so it gets clearer and that the one who's always talking..."
+    ],
+    [
+     27.4,
+     "Achso, nein, das ist doch so.",
+     "Oh, no, that's right."
+    ],
+    [
+     29.1,
+     "Wenn sie uns versteht, dann wird das auch aufgenommen.",
+     "If she understands us, it'll be taken in."
+    ],
+    [
+     34.9,
+     "Ja, wir haben heute sehr viel Haselnüsse.",
+     "Yeah, we have a lot of hazelnuts today."
+    ],
+    [
+     39.4,
+     "Dieses Jahr und wenig glauben.",
+     "This year and little faith."
+    ],
+    [
+     43.5,
+     "Ja, ganz viel.",
+     "Yeah, a lot."
+    ],
+    [
+     47.3,
+     "weiß nicht, das Eichhörnchen oder, wir haben es auch nicht gesehen, das Eichhörnchen.",
+     "I don't know, the squirrel or, we haven't seen it, the squirrel."
+    ],
+    [
+     51.1,
+     "Also du solltest etwas anderes erzählen.",
+     "So you should tell me something else."
+    ],
+    [
+     53.0,
+     "sonst ist mir die Obstsache überlassen.",
+     "Otherwise, I'm left with the fruit thing."
+    ],
+    [
+     59.6,
+     "Ja, aber sonst habe ich nachher nichts mehr zu erzählen.",
+     "Yeah, but I don't have anything else to tell you."
+    ],
+    [
+     62.6,
+     "Ja, also die Pflaumen, die sind die meisten sind madig und fallen vom Baum runter, sind faul.",
+     "Yeah, so the plums, most of them are maddy and fall off the tree, they're lazy."
+    ],
+    [
+     68.8,
+     "Aber es reicht für Apfelkuchen und für Pflaumenauflauf.",
+     "But it's enough for apple pie and plum casserole."
+    ],
+    [
+     72.7,
+     "Heute Mittag.",
+     "Today at noon."
+    ],
+    [
+     73.5,
+     "Heute Mittag, also Pflaumenauflauf.",
+     "Today at noon, so plum casserole."
+    ],
+    [
+     75.2,
+     "gegeben.",
+     "==References=="
+    ],
+    [
+     76.5,
+     "Und morgen werden wir wahrscheinlich einen Pflaumenkuchen machen auf dem Blech.",
+     "And tomorrow we'll probably make a plum cake on the sheet."
+    ],
+    [
+     82.0,
+     "Ich habe jetzt mit der Leiter da oben in den Haselnusssträuchern gehangen.",
+     "I've been hanging with the ladder up there in the hazelnut bushes."
+    ],
+    [
+     87.8,
+     "Jede Menge Nüsse raus.",
+     "Lots of nuts out."
+    ],
+    [
+     89.4,
+     "So viel haben wir noch nie gehabt.",
+     "We've never had that much."
+    ],
+    [
+     94.3,
+     "Ich weiß es nicht.",
+     "I don't know."
+    ],
+    [
+     95.1,
+     "Wir essen also beide fleißig.",
+     "So we both eat hard."
+    ],
+    [
+     97.1,
+     "Ich glaube, das ist HDL.",
+     "I think this is HDL."
+    ],
+    [
+     99.5,
+     "Und ich habe da mal einen...",
+     "And I've got a..."
+    ],
+    [
+     102.4,
+     "war jetzt beim Arzt gewesen, habe also einen Cholesterinwert von 198.",
+     "had now been to the doctor, so had a cholesterol value of 198."
+    ],
+    [
+     108.0,
+     "Und 220 bis 250 ist bei Männern also die Toleranzgrenze.",
+     "And 220 to 250 is the tolerance limit for men."
+    ],
+    [
+     114.6,
+     "Und dann sind die HDL-Werte, also die guten Werte, die liegen bei 35. bis 55 bei Männern.",
+     "And then the HDL values, the good values, are 35 to 55 in men."
+    ],
+    [
+     122.8,
+     "Und ich habe davon 65.",
+     "And I have 65 of them."
+    ],
+    [
+     125.6,
+     "Sodass man also sagen kann, die 198 Cholesterin, die kann man also nochmal reduzieren.",
+     "So that you can say the 198 cholesterol, so you can reduce it again."
+    ],
+    [
+     132.0,
+     "durch die überdurchschnittlich guten HDL-Werte.",
+     "due to the above-average good HDL values."
+    ],
+    [
+     137.2,
+     "Ja, und Triglyceride ist also auch in Ordnung.",
+     "Yeah, so Triglyceride's fine, too."
+    ],
+    [
+     142.6,
+     "Also kann ich tüchtig Nüsse essen.",
+     "So I can eat good nuts."
+    ],
+    [
+     146.4,
+     "Was anderes mit der Helga, was die machen kann.",
+     "Something else with the Helga, what she can do."
+    ],
+    [
+     149.9,
+     "Mit ihren 317 Cholesterin.",
+     "With her 317 cholesterol."
+    ],
+    [
+     156.4,
+     "Ja, der wird zwar auch bei 220 sein, ich weiß nicht.",
+     "Yeah, he'll be at 220, too, I don't know."
+    ],
+    [
+     160.9,
+     "Nämlich an, dass er bei 200...",
+     "Which means he's at 200..."
+    ],
+    [
+     166.9,
+     "Ja, könnte sein, das weiß ich aber nicht.",
+     "Yeah, could be, but I don't know."
+    ],
+    [
+     170.4,
+     "Nein, das glaube ich nicht.",
+     "No, I don't think so."
+    ],
+    [
+     171.5,
+     "Mein HDL-Wert ist auch sehr gut.",
+     "My HDL value is also very good."
+    ],
+    [
+     174.1,
+     "Der HDL-Wert, ja.",
+     "The HDL value, yes."
+    ],
+    [
+     175.4,
+     "Aber trotzdem, wenn Sie, sagen wir mal, durch den HDL Abzüge macht bei Ihrem Cholesterinspiegel, dann ist sie trotzdem noch...",
+     "But anyway, if, let's say, you're doing HDL prints on your cholesterol level, then she's still..."
+    ],
+    [
+     184.1,
+     "Gefährdet.",
+     "Endangered."
+    ],
+    [
+     184.6,
+     "Jetzt darf die Sandmama was erzählen.",
+     "Now the Sandmama can tell you something."
+    ],
+    [
+     221.2,
+     "Ja, ja.",
+     "Yeah, yeah."
+    ],
+    [
+     221.9,
+     "Und es ist jetzt 6 Uhr, das ist ja auch schön für uns, 18 Uhr.",
+     "And it's 6 o'clock now, that's nice for us, 6 o'clock."
+    ],
+    [
+     234.5,
+     "wir sind im Urlaubsstressvorbereitung.",
+     "we are in holiday stress preparation."
+    ],
+    [
+     238.3,
+     "Oh, da ist gestern wieder was.",
+     "Oh, there's something there yesterday."
+    ]
+   ],
+   "plain_whisper_text": [
+    "Nein, wir legen nicht auf.",
+    "Aber die sprach sehr deutlich.",
+    "Müssen wir also auch so deutlich sprechen.",
+    "Na Sander, dann erzähle ich dir erstmal was, solange der Papa nicht dabei ist von uns.",
+    "Ah, er kommt schon.",
+    "Ja, würdest du besser in den Hörer sprechen, damit es klarer ankommt und dass immer derjenige spricht, der...",
+    "Ach boah, nein, das ist doch so.",
+    "Wenn sie uns versteht, dann wird das auch aufgenommen.",
+    "Ja, nee, das können wir nicht lassen.",
+    "Ja, wir haben heute sehr viel Haselnüsse.",
+    "Dieses Jahr.",
+    "Und wenig Pflaumen.",
+    "Ja, ganz viel.",
+    "Ich weiß nicht, das Eichhörnchen oder...",
+    "Ja, wir haben es auch nicht gesehen, das Eichhörnchen, ne?",
+    "Also du solltest etwas anderes erzählen und solltest mir die Obstsachen überlassen.",
+    "Also, dann komm, erzähl du vom...",
+    "Ja, sonst habe ich nachher nichts mehr zu erzählen.",
+    "Ja, also die Pflaumen, die sind die meisten sind madig und fallen vom Baum runter, sind faul.",
+    "Aber es reicht für Apfelkuchen und für Pflaumenauflauf.",
+    "Heute Mittag.",
+    "Heute Mittag hat es also Pflaumenauflauf gegeben.",
+    "Und morgen werden wir wahrscheinlich einen Pflaumenkuchen machen auf dem Blech.",
+    "Ja, und ich habe jetzt mit der Leiter da oben in den Haselnusssträuchern gehangen.",
+    "Ich hole jede Menge Nüsse raus. So viel haben wir noch nie gehabt.",
+    "Ich weiß es nicht. Wir essen also beide fleißig.",
+    "Ich glaube, das ist HDL.",
+    "Und ich habe, ich war jetzt beim Arzt gewesen, habe also einen Cholesterinwert von 198.",
+    "Und 220 bis 250 ist bei Männern also die Toleranzgrenze.",
+    "Und dann sind die HDL-Werte, also die guten Werte, die liegen bei 35 bis 55 bei Männern und ich habe davon 65.",
+    "Sodass man also sagen kann, die 198 Cholesterin, die kann man also nochmal reduzieren durch die überdurchschnittlich guten HDL-Werte.",
+    "Ja, und Triglyceride ist also auch in Ordnung. Also kann ich tüchtig Nüsse essen. Was anderes mit der Helga, was die machen kann. Mit ihren 317 Cholesterin.",
+    "Ja, der wird zwar auch bei 220 sein, ich weiß nicht. Nehme ich an, dass er bei 220...",
+    "Ja, könnte sein, das weiß ich aber nicht. Muss die Helga?",
+    "Nein, das glaube ich nicht.",
+    "Mein HDL-Wert ist auch sehr gut.",
+    "Der HDL-Wert, ja. Aber trotzdem, wenn sie durch den HDL Abzüge macht bei ihrem Cholesterinspiegel, dann ist sie trotzdem noch gefährdet.",
+    "Jetzt darf die Sandmama was erzählen.",
+    "Das ist jetzt 6 Uhr, das ist ja auch schön.",
+    "Ja, wir sind im Urlaubsstressvorbereitung."
+   ],
+   "session": "C:\\Users\\mhmdr\\Desktop\\Speech to Text\\sessions\\2026-11-12_02-31-17"
+  }
+ ]
+}

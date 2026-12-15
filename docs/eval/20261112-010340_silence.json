@@ -1,0 +1,216 @@
+[
+ {
+  "suite": "silence",
+  "pass": true,
+  "runs": [
+   {
+    "file": "clicks_2min.wav",
+    "lang": "de",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -56.62369543745088
+    },
+    "wall_s": 5.9
+   },
+   {
+    "file": "digital_silence_1min.wav",
+    "lang": "de",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -120.0
+    },
+    "wall_s": 0.4
+   },
+   {
+    "file": "fan_2min.wav",
+    "lang": "de",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -39.7016158328498
+    },
+    "wall_s": 0.8
+   },
+   {
+    "file": "keyboard_2min.wav",
+    "lang": "de",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -56.55147591562192
+    },
+    "wall_s": 0.7
+   },
+   {
+    "file": "near_silence_2min.wav",
+    "lang": "de",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -72.78774116974473
+    },
+    "wall_s": 0.7
+   },
+   {
+    "file": "room_mix_10min.wav",
+    "lang": "de",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -45.49436245488182
+    },
+    "wall_s": 3.5
+   },
+   {
+    "file": "speechlike_noise_2min.wav",
+    "lang": "de",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -51.33103943978013
+    },
+    "wall_s": 0.8
+   },
+   {
+    "file": "borderline_pink_2min.wav",
+    "lang": "de",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -57.46422629762421
+    },
+    "wall_s": 0.7
+   },
+   {
+    "file": "clicks_2min.wav",
+    "lang": "en",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -56.62369543745088
+    },
+    "wall_s": 0.8
+   },
+   {
+    "file": "digital_silence_1min.wav",
+    "lang": "en",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -120.0
+    },
+    "wall_s": 0.4
+   },
+   {
+    "file": "fan_2min.wav",
+    "lang": "en",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -39.7016158328498
+    },
+    "wall_s": 0.7
+   },
+   {
+    "file": "keyboard_2min.wav",
+    "lang": "en",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -56.55147591562192
+    },
+    "wall_s": 0.7
+   },
+   {
+    "file": "near_silence_2min.wav",
+    "lang": "en",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -72.78774116974473
+    },
+    "wall_s": 0.8
+   },
+   {
+    "file": "room_mix_10min.wav",
+    "lang": "en",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -45.49436245488182
+    },
+    "wall_s": 3.5
+   },
+   {
+    "file": "speechlike_noise_2min.wav",
+    "lang": "en",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -51.33103943978013
+    },
+    "wall_s": 0.8
+   },
+   {
+    "file": "borderline_pink_2min.wav",
+    "lang": "en",
+    "audio_s": null,
+    "accepted_segments": 0,
+    "accepted_text": [],
+    "chunks_to_tier2": 0,
+    "rejections": {},
+    "noise_floor_db": {
+     "0": -57.46422629762421
+    },
+    "wall_s": 0.8
+   }
+  ]
+ }
+]

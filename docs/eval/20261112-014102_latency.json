@@ -1,0 +1,88 @@
+[
+ {
+  "suite": "latency",
+  "file": "monologue_en_1.wav",
+  "lang": "en",
+  "target": "de",
+  "preview_latency_s": {
+   "n": 39,
+   "p50": 0.492,
+   "p90": 0.69,
+   "p99": 1.321,
+   "max": 1.383
+  },
+  "final_latency_s": {
+   "n": 6,
+   "p50": 1.711,
+   "p90": 2.583,
+   "p99": 2.803,
+   "max": 2.827
+  },
+  "translation_latency_s": {
+   "translation_latency_s.en>de": {
+    "n": 6,
+    "p50": 0.092,
+    "p90": 0.182,
+    "p99": 0.183,
+    "max": 0.183
+   }
+  },
+  "tier1_decode_s": {
+   "n": 39,
+   "p50": 0.41,
+   "p90": 0.62,
+   "p99": 1.2,
+   "max": 1.233
+  },
+  "tier2_decode_s": {
+   "n": 8,
+   "p50": 0.992,
+   "p90": 1.224,
+   "p99": 1.471,
+   "max": 1.499
+  },
+  "counters": {
+   "tier1.snapshots_superseded": 215,
+   "rejected.tier1.implausible_rate": 1,
+   "segmenter.chunks": 8,
+   "tier2.chunks": 8,
+   "final.segments": 6,
+   "translation.ok.en>de": 6,
+   "reconcile.dropped_words": 2
+  },
+  "segments": 6,
+  "provisional_events": 39,
+  "translations": [
+   [
+    "The results of the latest series of measurements clearly show that the temperature in the room barely changes over the course of the day.",
+    "Die Ergebnisse der neuesten Messreihe zeigen deutlich, dass sich die Temperatur im Raum im Tagesverlauf kaum verändert.",
+    "ok"
+   ],
+   [
+    "even though the afternoon sun shines directly onto the windows and the air outside becomes noticeably warmer.",
+    "Auch wenn die Nachmittagssonne direkt auf die Fenster scheint und die Luft draußen spürbar wärmer wird.",
+    "ok"
+   ],
+   [
+    "We therefore suspect that the stone walls store the heat and release it slowly during the night, which is a great advantage for the people living there in summer",
+    "Wir vermuten daher, dass die Steinmauern die Hitze speichern und in der Nacht langsam freisetzen, was für die dort im Sommer lebenden Menschen ein großer Vorteil ist.",
+    "ok"
+   ],
+   [
+    "Before we draw any final conclusions, however, we should mount the sensors in other places and repeat the measurement over several weeks, so that random fluctuations no longer matter.",
+    "Bevor wir jedoch abschließende Schlüsse ziehen, sollten wir die Sensoren an anderen Stellen montieren und die Messung über mehrere Wochen wiederholen, so dass zufällige Schwankungen keine Rolle mehr spielen.",
+    "ok"
+   ],
+   [
+    "I would also like to suggest that we back up the data every evening and record it in a shared table.",
+    "Ich möchte auch vorschlagen, dass wir die Daten jeden Abend sichern und in einer gemeinsamen Tabelle aufzeichnen.",
+    "ok"
+   ],
+   [
+    "so that everyone involved can follow the current state at any time.",
+    "damit alle Beteiligten jederzeit dem aktuellen Zustand folgen können.",
+    "ok"
+   ]
+  ]
+ }
+]

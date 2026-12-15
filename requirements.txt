@@ -1,0 +1,36 @@
+# Runtime dependencies. Exact versions that were installed and tested are frozen
+# by setup.bat into requirements.lock.txt.
+
+# Speech recognition (CTranslate2 backend) + CUDA user-space libraries from PyPI.
+# Which CUDA major the wheels need is checked by `app.py --diagnostic`.
+faster-whisper>=1.1
+ctranslate2>=4.5
+nvidia-cublas-cu12
+nvidia-cudnn-cu12>=9,<10
+
+# Audio + VAD
+sounddevice>=0.4.7
+soxr>=0.4
+onnxruntime>=1.18
+numpy>=1.26
+
+# Translation tokenizers (no torch needed at runtime)
+transformers>=4.40
+sentencepiece>=0.2
+sacremoses>=0.1
+huggingface_hub>=0.23
+
+# GUI
+PySide6>=6.7
+
+# Program / system audio capture (Windows process loopback via COM)
+comtypes>=1.4
+
+# QR code for the phone / tablet remote control link
+qrcode>=8.0
+
+# Metrics / evaluation / tests
+jiwer>=3.0
+sacrebleu>=2.4
+nvidia-ml-py>=12
+pytest>=8

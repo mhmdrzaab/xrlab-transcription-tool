@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506" id="themecolor">
+<title>Remote · Transcription</title>
+<style>
+  /* colours come from the app's current theme (state.palette); these are only the first-paint defaults */
+  :root { --bg:#050506; --surface:#0C0C0F; --elevated:#15151A; --border:#23232A; --border-strong:#35353F;
+          --text:#F1F1F4; --text-2:#A9A9B3; --text-muted:#8A8A95; --accent:#D7263A; --accent-fg:#FF5A6B;
+          --accent-text:#FFFFFF; --glow-a:#7A0C1C; --glow-b:#3B2440; --success:#4ADE80; --warning:#F5B454; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { background: var(--bg); }
+  body { margin:0; min-height:100vh; color:var(--text);
+         font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background:
+           radial-gradient(120vmax 90vmax at 0% 0%, color-mix(in srgb, var(--glow-a) 70%, transparent), transparent 60%),
+           radial-gradient(110vmax 80vmax at 100% 100%, color-mix(in srgb, var(--glow-b) 70%, transparent), transparent 60%),
+           var(--bg);
+         background-attachment: fixed;
+         padding: max(14px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+         transition: background-color .4s, color .4s; }
+  .wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 14px; }
+  header { display:flex; align-items:center; gap:10px; padding-bottom: 10px; border-bottom: 2px solid var(--accent); }
+  .brand { color: var(--accent-fg); font-weight: 800; font-size: 17px; letter-spacing: .01em; }
+  .title { font-weight: 600; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .timer { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; color: var(--accent-fg); font-size: 14px; }
+  .card { background: color-mix(in srgb, var(--surface) 88%, transparent); border: 1px solid var(--border);
+          border-radius: 16px; padding: 16px; backdrop-filter: blur(6px); }
+  h2 { margin: 0 0 12px; font-size: 13px; font-weight: 700; color: var(--accent-fg); letter-spacing: .02em; }
+  .status { display:flex; align-items:center; gap:10px; color: var(--text-2); margin-bottom: 12px; }
+  .dot { width:10px; height:10px; border-radius:50%; background: var(--text-muted); flex: none; }
+  .dot.rec { background: var(--accent-fg); animation: pulse 1.6s ease-in-out infinite; }
+  .dot.ok { background: var(--success); } .dot.warn { background: var(--warning); }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-fg) 25%, transparent); } }
+  @media (prefers-reduced-motion: reduce) { .dot.rec { animation: none; } * { transition: none !important; } }
+  button, select { font: inherit; color: var(--text); background: var(--elevated); border: 1px solid var(--border-strong);
+           border-radius: 12px; min-height: 48px; }
+  button { padding: 10px 14px; cursor: pointer; font-weight: 600; }
+  button:active { transform: scale(.98); }
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--accent-fg); outline-offset: 2px; }
+  button:disabled { opacity: .45; }
+  .main { width: 100%; min-height: 64px; font-size: 18px; font-weight: 700; background: var(--accent);
+          border-color: var(--accent); color: var(--accent-text); border-radius: 16px; }
+  .main.stop { background: transparent; color: var(--accent-fg); border: 2px solid var(--accent); }
+  label, .lbl { display:block; color: var(--text-2); font-size: 13px; margin: 0 0 6px; }
+  select { width:100%; padding: 10px 34px 10px 12px; appearance: none;
+           background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+                             linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+           background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .field { margin-bottom: 14px; } .field:last-child { margin-bottom: 0; }
+  .langs { display:grid; grid-template-columns: 1fr 52px 1fr; gap: 8px; align-items: end; }
+  .langs button { font-size: 20px; padding: 0; }
+  .spk { display:grid; grid-template-columns: 12px 1fr 38%; gap: 10px; align-items:center; padding: 7px 0; }
+  .spk .c { width:10px; height:10px; border-radius:50%; }
+  .bar { height:6px; background: var(--border); border-radius: 3px; overflow:hidden; }
+  .bar > i { display:block; height:100%; width:0; background: var(--success); transition: width .12s linear; }
+  .lines p { margin: 0 0 12px; transition: opacity .6s; }
+  .lines .who { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+  .lines .tr { color: var(--text-2); }
+  .live { color: var(--text-2); font-style: italic; }
+  .seg { display:flex; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 12px; padding: 3px; gap: 3px; }
+  .seg button { flex:1; min-height: 42px; border: 1px solid transparent; background: transparent; color: var(--text-2);
+                border-radius: 9px; font-weight: 500; padding: 6px 4px; }
+  .seg button[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 22%, transparent); border-color: var(--accent);
+                                     color: var(--text); font-weight: 700; }
+  .grid2 { display:grid; grid-template-columns: 1fr 1fr; gap:10px; }
+  .size { display:grid; grid-template-columns: 64px 1fr 64px; gap:10px; align-items:center; }
+  .size span { text-align:center; font-family: ui-monospace, monospace; color: var(--text-2); }
+  .switch { display:flex; align-items:center; justify-content: space-between; gap: 12px; min-height: 48px; }
+  .switch button { width: 56px; min-height: 32px; height: 32px; border-radius: 16px; padding: 0; position: relative;
+                   background: var(--border-strong); border: none; }
+  .switch button::after { content:""; position:absolute; top:4px; left:4px; width:24px; height:24px; border-radius:50%;
+                          background: var(--text); transition: left .18s; }
+  .switch button[aria-pressed="true"] { background: var(--accent); }
+  .switch button[aria-pressed="true"]::after { left: 28px; background: var(--accent-text); }
+  .themes { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .theme { display:grid; gap: 8px; text-align:left; padding: 10px; min-height: 0; }
+  .theme .pv { height: 54px; border-radius: 9px; border: 1px solid var(--border); position: relative; overflow: hidden; }
+  .theme .pv i { position:absolute; left:10px; right:40%; bottom:10px; height: 3px; border-radius: 2px; }
+  .theme[aria-pressed="true"] { border: 2px solid var(--accent); }
+  .tabs { position: sticky; top: 0; z-index: 2; }
+  .note { color: var(--text-muted); font-size: 12px; margin: 10px 0 0; }
+  .foot { color: var(--text-muted); font-size: 12px; text-align: center; }
+  .err { color: var(--warning); }
+  .panels { display:grid; gap: 14px; }
+  .panel { display:grid; gap: 14px; align-content: start; }
+  /* phone: one panel at a time (tabs); tablet / desktop: all three side by side, no tabs */
+  select, input[type=text] { font-size: 16px !important; }   /* < 16 px makes iOS / Android zoom in on focus */
+  input[type=text] { width:100%; font-family: inherit; color: var(--text); background: var(--elevated);
+           border: 1px solid var(--border-strong); border-radius: 12px; min-height: 48px; padding: 10px 12px; }
+  input[type=text]:focus-visible { outline: 2px solid var(--accent-fg); outline-offset: 2px; }
+  .primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+  .sp { border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 12px; display:grid; gap: 10px;
+        background: color-mix(in srgb, var(--elevated) 60%, transparent); }
+  .sp-head { display:grid; grid-template-columns: 14px 1fr 48px; gap: 10px; align-items:center; }
+  .sp-head .c { width:12px; height:12px; border-radius:50%; }
+  .sp-head .rm { padding: 0; font-size: 20px; color: var(--text-2); }
+  .dots { display:flex; flex-wrap: wrap; gap: 3px; }
+  .dots button { width: 32px; height: 32px; min-height: 32px; padding: 0; border-radius: 50%; border: 2px solid transparent;
+                 background: transparent; display:grid; place-items:center; }
+  .dots button i { width: 18px; height: 18px; border-radius: 50%; display:block; }
+  .dots button[aria-pressed="true"] { border-color: var(--text); }
+  .sp .note { margin: 0; }
+  .btnrow { display:flex; gap: 10px; } .btnrow > * { flex: 1; }
+  @media (max-width: 899px) { .panel:not(.on) { display: none; } }
+  @media (min-width: 900px) { .tabs { display: none; } .panels { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="brand" id="brand">XR+LAB</span><span class="title" id="title"></span><span class="timer" id="timer"></span></header>
+
+  <div class="card">
+    <div class="status"><span class="dot" id="dot"></span><span id="status">Connecting…</span></div>
+    <button class="main" id="main">Start listening</button>
+  </div>
+
+  <div class="seg tabs" role="tablist" id="tabs">
+    <button data-tab="live" aria-pressed="true">Live</button>
+    <button data-tab="session" aria-pressed="false">Session</button>
+    <button data-tab="audience" aria-pressed="false">Audience</button>
+    <button data-tab="look" aria-pressed="false">Look</button>
+  </div>
+
+  <div class="panels">
+    <section class="panel on" id="p-live">
+      <div class="card">
+        <h2>Languages</h2>
+        <div class="langs">
+          <div><label for="src">Spoken</label><select id="src"></select></div>
+          <button id="swap" aria-label="Swap languages">⇄</button>
+          <div><label for="tgt">Translated to</label><select id="tgt"></select></div>
+        </div>
+      </div>
+      <div class="card"><h2>Speakers</h2><div id="speakers"></div></div>
+      <div class="card">
+        <h2>Latest</h2>
+        <div class="lines" id="lines"><p class="live">Nothing yet.</p></div>
+        <div class="live" id="live"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-session">
+      <div class="card">
+        <h2>Session</h2>
+        <div class="field"><label for="stitle">Session name</label>
+          <input type="text" id="stitle" maxlength="80" placeholder="e.g. Forum12 Day 1 – Panel" autocomplete="off"></div>
+        <div class="btnrow">
+          <button id="savetitle">Save name</button>
+          <button id="newsession" class="primary">New session</button>
+        </div>
+        <p class="note" id="sessnote">New session: empties the transcript and the audience screen. It is saved under this name from the moment you start listening.</p>
+      </div>
+      <div class="card">
+        <h2>Speakers</h2>
+        <div id="spedit"></div>
+        <button id="addsp" style="width:100%">+ Add speaker</button>
+        <p class="note" id="spnote"></p>
+      </div>
+      <div class="card">
+        <h2>Mic separation</h2>
+        <div class="switch"><span>Separate mics that hear each other</span><button id="xt" aria-label="Mic separation" aria-pressed="false"></button></div>
+        <div class="field" style="margin-top:10px"><label for="xts">Strength <span id="xtv"></span></label>
+          <input type="range" id="xts" min="1" max="10" step="1" style="width:100%;accent-color:var(--accent);min-height:36px"></div>
+        <p class="note">Live. Raise it if a sentence still appears under two names, lower it if a quiet speaker gets cut. The Live tab marks a mic that is held down as “quieted”.</p>
+      </div>
+      <div class="card">
+        <h2>Amplify mics</h2>
+        <div class="switch"><span>Play the mics through the speakers</span><button id="amp" aria-label="Amplify mics" aria-pressed="false"></button></div>
+        <div class="field" style="margin-top:10px"><label for="ampv">Volume <span id="ampvv"></span></label>
+          <input type="range" id="ampv" min="0" max="400" step="10" style="width:100%;accent-color:var(--accent);min-height:36px"></div>
+        <p class="note">Works while listening or testing inputs. Start low and raise slowly: mics close to a loudspeaker can howl. The output is chosen on the PC.</p>
+      </div>
+    </section>
+
+    <section class="panel" id="p-audience">
+      <div class="card">
+        <h2>Audience window</h2>
+        <div class="grid2 field">
+          <button id="aud">Open window</button>
+          <button id="fs">Fullscreen</button>
+        </div>
+        <div class="field"><span class="lbl">Orientation</span>
+          <div class="seg" data-set="orientation">
+            <button data-v="portrait">Portrait</button><button data-v="landscape">Landscape</button></div></div>
+        <button id="clear" style="width:100%">Clear display</button>
+      </div>
+      <div class="card">
+        <h2>Text</h2>
+        <div class="field"><span class="lbl">Size</span>
+          <div class="size"><button id="minus" aria-label="Smaller text">A−</button><span id="px">—</span>
+            <button id="plus" aria-label="Larger text">A+</button></div></div>
+        <div class="field"><label for="shows">Show</label>
+          <select id="shows" data-set="shows">
+            <option value="translation_original">Translation, original below</option>
+            <option value="translation">Translation only</option>
+            <option value="original">Original only</option></select></div>
+        <div class="field"><label for="style">Style</label>
+          <select id="style" data-set="style">
+            <option value="rolling">Rolling paragraphs</option>
+            <option value="stream">Reading-pace stream</option>
+            <option value="teleprompter">Teleprompter scroll</option>
+            <option value="still">Still (no motion)</option></select></div>
+        <div class="field"><label for="layout">Layout</label>
+          <select id="layout" data-set="layout">
+            <option value="flow">Continuous paragraph</option>
+            <option value="shared">Passages</option>
+            <option value="side_by_side">Side by side</option></select></div>
+        <div class="switch"><span>Speaker names</span><button id="names" aria-label="Speaker names" aria-pressed="false"></button></div>
+      </div>
+    </section>
+
+    <section class="panel" id="p-look">
+      <div class="card">
+        <h2>Theme</h2>
+        <div class="themes" id="themes"></div>
+        <p class="note">Changes this page, the app and the audience screen together. The custom colour is set on the PC.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot" id="foot">Local network only · this page controls the operator PC</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+let S = null, busy = false, paletteKey = '';
+async function cmd(c, extra) {
+  try {
+    await fetch('/api/cmd', {method: 'POST', headers: {'Content-Type': 'application/json'},
+                             body: JSON.stringify(Object.assign({cmd: c}, extra || {}))});
+    setTimeout(poll, 120);
+  } catch (e) { $('foot').innerHTML = '<span class="err">Command failed: ' + e + '</span>'; }
+}
+const set = (key, value) => cmd('set', {key, value});
+function fill(sel, items, value) {
+  const key = JSON.stringify(items) + value;
+  if (sel.dataset.key === key) return;
+  sel.dataset.key = key;
+  sel.innerHTML = '';
+  for (const it of items) { const o = document.createElement('option'); o.value = it.code ?? ''; o.textContent = it.name; sel.appendChild(o); }
+  sel.value = value ?? '';
+}
+function fmt(s) { s = Math.max(0, s|0); const h = (s/3600)|0, m = ((s%3600)/60)|0, ss = s%60;
+  return String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(ss).padStart(2,'0'); }
+function esc(t) { const d = document.createElement('div'); d.textContent = t ?? ''; return d.innerHTML; }
+function applyPalette(p) {
+  const k = JSON.stringify(p);
+  if (!p || k === paletteKey) return;
+  paletteKey = k;
+  for (const [name, v] of Object.entries(p)) document.documentElement.style.setProperty('--' + name, v);
+  $('themecolor').setAttribute('content', p.bg);
+  document.documentElement.style.colorScheme = S.dark ? 'dark' : 'light';
+}
+async function poll() {
+  if (busy) return; busy = true;
+  try {
+    const r = await fetch('/api/state', {cache: 'no-store'});
+    if (r.status === 403) { $('status').textContent = 'Access key missing: scan the QR code in the app again.'; return; }
+    S = await r.json(); render();
+    $('foot').textContent = 'Local network only · this page controls the operator PC';
+  } catch (e) { $('status').textContent = 'Not connected (is the app running?)'; $('dot').className = 'dot warn'; }
+  finally { busy = false; }
+}
+function render() {
+  applyPalette(S.palette);
+  $('brand').textContent = S.brand; $('title').textContent = S.title;
+  $('timer').textContent = S.elapsed_s != null ? '● ' + fmt(S.elapsed_s) : '';
+  $('status').textContent = S.state_label;
+  $('dot').className = 'dot ' + ({recording:'rec', calibrating:'warn', stopping:'warn', ready:'ok', testing:'warn'}[S.state] || '');
+  const rec = S.state === 'recording' || S.state === 'calibrating';
+  const m = $('main');
+  m.textContent = rec ? 'Stop listening' : (S.state === 'stopping' ? 'Finishing…' : 'Start listening');
+  m.className = 'main' + (rec ? ' stop' : '');
+  m.disabled = !['ready', 'recording', 'calibrating'].includes(S.state);
+  fill($('src'), S.langs, S.source); fill($('tgt'), S.targets, S.target);
+  $('swap').disabled = !S.target;
+  $('speakers').innerHTML = S.speakers.map((s, i) => {
+    const w = Math.max(0, Math.min(100, (s.level + 60) / 60 * 100));
+    const q = (S.suppressed || [])[i] ? ' <span style="color:var(--text-muted);font-size:12px">· quieted</span>' : '';
+    return `<div class="spk"><span class="c" style="background:${s.color}"></span><span>${esc(s.name)}${q}</span><span class="bar"><i style="width:${w}%"></i></span></div>`;
+  }).join('');
+  const n = S.lines.length;
+  $('lines').innerHTML = n ? S.lines.map((l, i) =>        // newest brightest, older ones step back
+    `<p style="opacity:${[1, .62, .48, .38][n - 1 - i] ?? .32}"><span class="who" style="color:${l.color}">${esc(l.speaker)}</span><br>${esc(l.text)}` +
+    (l.translation ? `<br><span class="tr">${esc(l.translation)}</span>` : '') + '</p>').join('') : '<p class="live">Nothing yet.</p>';
+  $('live').innerHTML = S.live.map(l => `<span style="color:${l.color}">${esc(l.speaker)}:</span> ${esc(l.text)}`).join('<br>');
+  $('aud').textContent = S.audience_open ? 'Close window' : 'Open window';
+  $('px').textContent = S.caption_px + ' px';
+  const st = S.settings || {};
+  document.querySelectorAll('.seg[data-set] button').forEach(b =>
+    b.setAttribute('aria-pressed', String(st[b.parentElement.dataset.set] === b.dataset.v)));
+  for (const id of ['shows', 'layout', 'style']) if (document.activeElement !== $(id)) $(id).value = st[id];
+  $('names').setAttribute('aria-pressed', String(!!st.names));
+  renderSession();
+  $('xt').setAttribute('aria-pressed', String(!!st.crosstalk));
+  if (document.activeElement !== $('xts')) $('xts').value = st.crosstalk_strength;
+  $('xtv').textContent = st.crosstalk_strength;
+  $('xts').disabled = !st.crosstalk;
+  $('amp').setAttribute('aria-pressed', String(!!st.amplify));
+  if (document.activeElement !== $('ampv')) $('ampv').value = st.amplify_volume;
+  $('ampvv').textContent = st.amplify_volume + ' %';
+  $('ampv').disabled = !st.amplify;
+  const tk = JSON.stringify(S.themes) + st.theme;
+  if ($('themes').dataset.key !== tk) {
+    $('themes').dataset.key = tk;
+    $('themes').innerHTML = S.themes.map(t =>
+      `<button class="theme" data-theme="${t.key}" aria-pressed="${t.key === st.theme}">` +
+      `<span class="pv" style="background: radial-gradient(90% 120% at 100% 100%, ${t.glow}, transparent 70%), ${t.bg}"><i style="background:${t.accent}"></i></span>` +
+      `<span>${esc(t.name)}</span></button>`).join('');
+  }
+}
+// ---------------------------------------------------------------- session + speakers (prepare before going live)
+const opts = (items, value) => items.map(it =>
+  `<option value="${esc(it.code === null ? '__off__' : it.code)}"${(it.code ?? '__off__') === (value ?? '__off__') ? ' selected' : ''}>${esc(it.name)}</option>`).join('');
+const decode = v => v === '__off__' ? null : v;
+const inputOf = key => (S.inputs || []).find(o => o.key === key);
+function chanOpts(sp) {
+  const inp = inputOf(sp.input);
+  const n = inp && sp.input.startsWith('mic:') ? (inp.channels || 2) : 0;
+  let h = `<option value=""${sp.channel == null ? ' selected' : ''}>All channels (mixed)</option>`;
+  for (let c = 0; c < n; c++) h += `<option value="${c}"${sp.channel === c ? ' selected' : ''}>Channel ${c + 1}</option>`;
+  return h;
+}
+function renderSession() {
+  const t = $('stitle');
+  if (document.activeElement !== t && !t.dataset.dirty) t.value = S.session_title || '';
+  $('newsession').disabled = S.listening;
+  $('sessnote').textContent = S.listening
+    ? 'Stop listening first to start a new session. You can rename speakers and change languages at any time.'
+    : 'New session: empties the transcript and the audience screen. It is saved under this name from the moment you start listening.';
+  const sps = S.speaker_setup || [];
+  const key = JSON.stringify([sps.length, S.inputs, S.speaker_langs, S.can_edit_inputs, S.colors]);
+  const box = $('spedit');
+  if (box.dataset.key !== key) {                         // structure changed: rebuild (values follow below)
+    box.dataset.key = key;
+    box.innerHTML = sps.map((sp, i) => `
+      <div class="sp" data-i="${i}">
+        <div class="sp-head"><span class="c"></span>
+          <input type="text" class="nm" maxlength="40" aria-label="Speaker ${i + 1} name" autocomplete="off">
+          <button class="rm" aria-label="Remove speaker ${i + 1}" ${sps.length < 2 || !S.can_edit_inputs ? 'disabled' : ''}>×</button></div>
+        <div class="dots">${S.colors.map(c => `<button data-color="${c.key}" aria-label="${c.key}"><i style="background:${c.hex}"></i></button>`).join('')}</div>
+        <div class="grid2">
+          <div><label>Speaks</label><select class="lang"></select></div>
+          <div><label>Translate to</label><select class="tgt"></select></div></div>
+        <div class="grid2">
+          <div><label>Input</label><select class="inp" ${S.can_edit_inputs ? '' : 'disabled'}></select></div>
+          <div class="chw"><label>Channel</label><select class="ch" ${S.can_edit_inputs ? '' : 'disabled'}></select></div></div>
+        <p class="note res"></p>
+      </div>`).join('');
+  }
+  box.querySelectorAll('.sp').forEach(el => {
+    const i = +el.dataset.i, sp = sps[i];
+    if (!sp) return;
+    el.querySelector('.c').style.background = (S.speakers[i] || {}).color || 'var(--text-2)';
+    const nm = el.querySelector('.nm');
+    if (document.activeElement !== nm && !nm.dataset.dirty) nm.value = sp.name;
+    const set1 = (cls, html) => { const s = el.querySelector(cls); if (document.activeElement !== s) s.innerHTML = html; };
+    set1('.lang', opts(S.speaker_langs, sp.language));
+    set1('.tgt', opts(S.speaker_targets, sp.target));
+    set1('.inp', S.inputs.map(o => `<option value="${esc(o.key)}"${o.key === sp.input ? ' selected' : ''}>${esc(o.name)}</option>`).join(''));
+    set1('.ch', chanOpts(sp));
+    el.querySelector('.chw').style.visibility = sp.input.startsWith('mic:') ? 'visible' : 'hidden';
+    const auto = S.colors[i % S.colors.length].key;
+    el.querySelectorAll('.dots button').forEach(b =>
+      b.setAttribute('aria-pressed', String(b.dataset.color === (sp.color || auto))));
+    el.querySelector('.res').textContent = sp.resolved;
+  });
+  $('addsp').disabled = !S.can_edit_inputs || sps.length >= S.max_speakers;
+  $('spnote').textContent = S.can_edit_inputs
+    ? 'Names, colours and languages can also change while listening.'
+    : 'Listening: names, colours and languages can change now; inputs and the number of speakers after Stop.';
+}
+const spCmd = (i, field, value) => cmd('speaker', {index: i, field, value});
+$('spedit').addEventListener('change', e => {
+  const el = e.target.closest('.sp'); if (!el) return;
+  const i = +el.dataset.i, t = e.target;
+  if (t.classList.contains('nm')) { delete t.dataset.dirty; if (t.value.trim()) spCmd(i, 'name', t.value.trim()); }
+  else if (t.classList.contains('lang')) spCmd(i, 'language', t.value);
+  else if (t.classList.contains('tgt')) spCmd(i, 'target', decode(t.value));
+  else if (t.classList.contains('inp')) spCmd(i, 'input', t.value);
+  else if (t.classList.contains('ch')) spCmd(i, 'channel', t.value === '' ? null : +t.value);
+});
+$('spedit').addEventListener('input', e => { if (e.target.classList.contains('nm')) e.target.dataset.dirty = '1'; });
+$('spedit').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('nm')) e.target.blur(); });
+$('spedit').addEventListener('click', e => {
+  const el = e.target.closest('.sp'); if (!el) return;
+  const i = +el.dataset.i;
+  const dot = e.target.closest('[data-color]');
+  if (dot) return spCmd(i, 'color', dot.dataset.color);
+  if (e.target.closest('.rm')) {
+    const name = (S.speaker_setup[i] || {}).name || ('Speaker ' + (i + 1));
+    if (confirm('Remove ' + name + '?')) cmd('speaker_remove', {index: i});
+  }
+});
+$('addsp').onclick = () => cmd('speaker_add');
+$('xt').onclick = () => set('crosstalk', !(S && S.settings && S.settings.crosstalk));
+$('xts').oninput = e => { $('xtv').textContent = e.target.value; };
+$('xts').onchange = e => set('crosstalk_strength', parseInt(e.target.value, 10));
+$('amp').onclick = () => set('amplify', !(S && S.settings && S.settings.amplify));
+$('ampv').oninput = e => { $('ampvv').textContent = e.target.value + ' %'; };
+$('ampv').onchange = e => set('amplify_volume', Math.round(parseInt(e.target.value, 10) / 10) * 10);
+$('stitle').oninput = () => { $('stitle').dataset.dirty = '1'; };
+$('stitle').onkeydown = e => { if (e.key === 'Enter') $('savetitle').click(); };
+$('savetitle').onclick = () => { delete $('stitle').dataset.dirty; cmd('session_title', {value: $('stitle').value}); };
+$('newsession').onclick = () => {
+  const t = $('stitle').value.trim();
+  if (!confirm('Start a new session' + (t ? ' “' + t + '”' : '') + '?\nThe transcript and the audience screen are emptied. Earlier sessions stay saved.')) return;
+  delete $('stitle').dataset.dirty;
+  cmd('new_session', {title: t});
+};
+
+$('main').onclick = () => cmd(['recording', 'calibrating'].includes(S && S.state) ? 'stop' : 'start');
+$('swap').onclick = () => cmd('swap');
+$('src').onchange = e => cmd('set_source', {value: e.target.value});
+$('tgt').onchange = e => cmd('set_target', {value: e.target.value || null});
+$('aud').onclick = () => cmd('audience_toggle');
+$('fs').onclick = () => cmd('audience_fullscreen');
+$('clear').onclick = () => cmd('clear');
+$('minus').onclick = () => cmd('text_size', {delta: -4});
+$('plus').onclick = () => cmd('text_size', {delta: 4});
+$('names').onclick = () => set('names', !(S && S.settings && S.settings.names));
+for (const id of ['shows', 'layout', 'style']) $(id).onchange = e => set(id, e.target.value);
+document.querySelectorAll('.seg[data-set] button').forEach(b => b.onclick = () => set(b.parentElement.dataset.set, b.dataset.v));
+$('themes').onclick = e => { const b = e.target.closest('[data-theme]'); if (b) set('theme', b.dataset.theme); };
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.tab));
+  window.scrollTo({top: 0});
+});
+poll(); setInterval(poll, 500);
+</script>
+</body>
+</html>

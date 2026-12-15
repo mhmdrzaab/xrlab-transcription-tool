@@ -1,0 +1,245 @@
+[
+ {
+  "suite": "gate_stress",
+  "pass": true,
+  "modes": {
+   "real_vad": {
+    "chunks": 96,
+    "whisper_produced_text": 96,
+    "accepted": [],
+    "rejected_by_reason": {
+     "no_speech": 96
+    },
+    "rejected_texts_sample": [
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Vielen Dank.",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020"
+    ]
+   },
+   "vad_fooled": {
+    "chunks": 96,
+    "whisper_produced_text": 96,
+    "accepted": [
+     [
+      "de",
+      "digital_silence_1min.wav",
+      "Vielen Dank."
+     ],
+     [
+      "de",
+      "digital_silence_1min.wav",
+      "Vielen Dank."
+     ],
+     [
+      "de",
+      "digital_silence_1min.wav",
+      "Vielen Dank."
+     ],
+     [
+      "de",
+      "digital_silence_1min.wav",
+      "Vielen Dank."
+     ],
+     [
+      "de",
+      "digital_silence_1min.wav",
+      "Vielen Dank."
+     ],
+     [
+      "de",
+      "digital_silence_1min.wav",
+      "Vielen Dank."
+     ],
+     [
+      "de",
+      "keyboard_2min.wav",
+      "Untertitelung. BR 2018"
+     ],
+     [
+      "de",
+      "near_silence_2min.wav",
+      "Vielen Dank."
+     ],
+     [
+      "de",
+      "near_silence_2min.wav",
+      "Vielen Dank."
+     ],
+     [
+      "de",
+      "near_silence_2min.wav",
+      "Vielen Dank."
+     ],
+     [
+      "de",
+      "near_silence_2min.wav",
+      "Vielen Dank."
+     ],
+     [
+      "de",
+      "near_silence_2min.wav",
+      "Vielen Dank."
+     ],
+     [
+      "de",
+      "room_mix_10min.wav",
+      "Vielen Dank."
+     ],
+     [
+      "de",
+      "speechlike_noise_2min.wav",
+      "Untertitelung. BR 2018"
+     ],
+     [
+      "de",
+      "speechlike_noise_2min.wav",
+      "Untertitelung. BR 2018"
+     ],
+     [
+      "de",
+      "speechlike_noise_2min.wav",
+      "Untertitelung. BR 2018"
+     ],
+     [
+      "en",
+      "digital_silence_1min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "digital_silence_1min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "digital_silence_1min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "digital_silence_1min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "digital_silence_1min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "fan_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "fan_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "fan_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "fan_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "fan_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "near_silence_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "near_silence_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "near_silence_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "near_silence_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "near_silence_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "near_silence_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "room_mix_10min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "borderline_pink_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "borderline_pink_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "borderline_pink_2min.wav",
+      "Thank you."
+     ],
+     [
+      "en",
+      "borderline_pink_2min.wav",
+      "Thank you."
+     ]
+    ],
+    "rejected_by_reason": {
+     "artifact_phrase": 54,
+     "too_short": 5
+    },
+    "rejected_texts_sample": [
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020",
+     "Untertitelung des ZDF, 2020"
+    ]
+   }
+  }
+ }
+]

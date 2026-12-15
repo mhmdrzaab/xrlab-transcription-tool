@@ -1,0 +1,6 @@
+# Only needed once, during setup, to convert the translation models
+# (Opus-MT / NLLB) from Hugging Face Transformers format to CTranslate2.
+# CPU-only torch is enough for conversion; it is installed from the PyTorch CPU index.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+protobuf

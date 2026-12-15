@@ -1,0 +1,64 @@
+[
+ {
+  "suite": "wer",
+  "dir": "tests\\data\\synthetic\\de",
+  "lang": "de",
+  "synthetic": true,
+  "files": [
+   {
+    "file": "monologue_de_1.wav",
+    "hypothesis": "Die Ergebnisse der letzten Messreihe zeigen deutlich, dass sich die Temperatur im Raum über den Tag hinweg kaum verändert, obwohl die Sonne am Nachmittag direkt auf die Fenster scheint und die Luft draußen spürbar wärmer wird. Wir vermuten deshalb, dass die Wände aus Stein die Wärme speichern und erst in der Nacht langsam wieder abgeben. was für die Bewohner im Sommer ein großer Vorteil ist. Bevor wir jedoch endgültige Schlüsse ziehen, sollten wir die Sensoren an anderen Stellen anbringen und die Messung über mehrere Wochen wiederholen, damit zufällige Schwankungen keine Rolle mehr spielen. Außerdem möchte ich vorschlagen, dass wir die Daten jeden Abend sichern und in einer gemeinsamen Tabelle festhalten, damit alle Beteiligten jederzeit den aktuellen Stand nachvollziehen können.",
+    "alignment": [],
+    "wer": 0.0,
+    "cer": 0.0,
+    "segments": 5,
+    "duplicate_ngrams": [],
+    "gaps_over_1_2s": [],
+    "chunks": 9,
+    "reconcile_dropped_words": 4,
+    "rejections": {},
+    "rtf_p50": 1.752
+   },
+   {
+    "file": "monologue_de_2.wav",
+    "hypothesis": "Im zweiten Teil der Besprechung geht es um die Planung für das kommende Quartal. Das Team hat sich darauf geeinigt, zuerst die Benutzeroberfläche zu überarbeiten und danach die Geschwindigkeit der Verarbeitung zu verbessern, weil viele Rückmeldungen genau diese beiden Punkte betreffen. Es ist wichtig, dass wir dabei die Zuverlässigkeit nicht aus den Augen verlieren, denn ein Werkzeug, das gelegentlich falsche Wörter anzeigt, verliert. sehr schnell das Vertrauen der Menschen, die damit arbeiten. Deshalb werden wir jede Änderung zuerst mit echten Aufnahmen prüfen und erst dann freigeben. wenn die Messwerte eindeutig besser sind als vorher.",
+    "alignment": [],
+    "wer": 0.0,
+    "cer": 0.0,
+    "segments": 6,
+    "duplicate_ngrams": [],
+    "gaps_over_1_2s": [],
+    "chunks": 9,
+    "reconcile_dropped_words": 2,
+    "rejections": {
+     "tier2.no_speech": 1
+    },
+    "rtf_p50": 0.235
+   },
+   {
+    "file": "monologue_de_5min.wav",
+    "hypothesis": "Die Ergebnisse der letzten Messreihe zeigen deutlich, dass sich die Temperatur im Raum über den Tag hinweg kaum verändert, obwohl die Sonne am Nachmittag direkt auf die Fenster scheint und die Luft draußen spürbar wärmer wird. Wir vermuten deshalb, dass die Wände aus Stein die Wärme speichern und erst in der Nacht langsam wieder abgeben. was für die Bewohner im Sommer ein großer Vorteil ist. Bevor wir jedoch endgültige Schlüsse ziehen, sollten wir die Sensoren an anderen Stellen anbringen und die Messung über mehrere Wochen wiederholen, damit zufällige Schwankungen keine Rolle mehr spielen. Außerdem möchte ich vorschlagen, dass wir die Daten jeden Abend sichern und in einer gemeinsamen Tabelle festhalten, damit alle Beteiligten jederzeit den aktuellen Stand nachvollziehen können. Im zweiten Teil der Besprechung geht es um die Planung für das kommende Quartal. Das Team hat sich darauf geeinigt, zuerst die Benutzeroberfläche zu überarbeiten und danach die Geschwindigkeit der Verarbeitung zu verbessern, weil viele Rückmeldungen genau diese beiden Punkte betreffen. Es ist wichtig, dass wir dabei die Zuverlässigkeit nicht aus den Augen verlieren. denn ein Werkzeug, das gelegentlich falsche Wörter anzeigt, verliert. sehr schnell das Vertrauen der Menschen, die damit arbeiten. Deshalb werden wir jede Änderung zuerst mit echten Aufnahmen prüfen und erst dann freigeben. wenn die Messwerte eindeutig besser sind als vorher. Die Ergebnisse der letzten Messreihe zeigen deutlich, dass sich die Temperatur im Raum über den Tag hinweg kaum verändert, obwohl die Sonne am Nachmittag direkt auf die Fenster scheint und die Luft draußen spürbar wärmer wird. Wir vermuten deshalb, dass die Wände aus Stein die Wärme speichern und erst in der Nacht langsam wieder abgeben. was für die Bewohner im Sommer ein großer Vorteil ist. Bevor wir jedoch endgültige Schlüsse ziehen, sollten wir die Sensoren an anderen Stellen anbringen und die Messung über mehrere Wochen wiederholen, damit zufällige Schwankungen keine Rolle mehr spielen. Außerdem möchte ich vorschlagen, dass wir die Daten jeden Abend sichern und in einer gemeinsamen Tabelle festhalten, damit alle Beteiligten jederzeit den aktuellen Stand nachvollziehen können. Im zweiten Teil der Besprechung geht es um die Planung für das kommende Quartal. Das Team hat sich darauf geeinigt, zuerst die Benutzeroberfläche zu überarbeiten und danach die Geschwindigkeit der Verarbeitung zu verbessern, weil viele Rückmeldungen genau diese beiden Punkte betreffen. Es ist wichtig, dass wir dabei die Zuverlässigkeit nicht aus den Augen verlieren. denn ein Werkzeug, das gelegentlich falsche Wörter anzeigt, verliert. sehr schnell das Vertrauen der Menschen, die damit arbeiten. Deshalb werden wir jede Änderung zuerst mit echten Aufnahmen prüfen und erst dann freigeben. wenn die Messwerte eindeutig besser sind als vorher. Die Ergebnisse der letzten Messreihe zeigen deutlich, dass sich die Temperatur im Raum über den Tag hinweg kaum verändert, obwohl die Sonne am Nachmittag direkt auf die Fenster scheint und die Luft draußen spürbar wärmer wird. Wir vermuten deshalb, dass die Wände aus Stein die Wärme speichern und erst in der Nacht langsam wieder abgeben. was für die Bewohner im Sommer ein großer Vorteil ist. Bevor wir jedoch endgültige Schlüsse ziehen, sollten wir die Sensoren an anderen Stellen anbringen und die Messung über mehrere Wochen wiederholen, damit zufällige Schwankungen keine Rolle mehr spielen. Außerdem möchte ich vorschlagen, dass wir die Daten jeden Abend sichern und in einer gemeinsamen Tabelle festhalten, damit alle Beteiligten jederzeit den aktuellen Stand nachvollziehen können. Im zweiten Teil der Besprechung geht es um die Planung für das kommende Quartal. Das Team hat sich darauf geeinigt, zuerst die Benutzeroberfläche zu überarbeiten und danach die Geschwindigkeit der Verarbeitung zu verbessern, weil viele Rückmeldungen genau diese beiden Punkte betreffen. Es ist wichtig, dass wir dabei die Zuverlässigkeit nicht aus den Augen verlieren, denn ein Werkzeug, das gelegentlich falsche Wörter anzeigt, verliert. sehr schnell das Vertrauen der Menschen, die damit arbeiten. Deshalb werden wir jede Änderung zuerst mit echten Aufnahmen prüfen und erst dann freigeben. wenn die Messwerte eindeutig besser sind als vorher. Die Ergebnisse der letzten Messreihe zeigen deutlich, dass sich die Temperatur im Raum über den Tag hinweg kaum verändert, obwohl die Sonne am Nachmittag direkt auf die Fenster scheint und die Luft draußen spürbar wärmer wird. Wir vermuten deshalb, dass die Wände aus Stein die Wärme speichern und erst in der Nacht langsam wieder abgeben. was für die Bewohner im Sommer ein großer Vorteil ist. Bevor wir jedoch endgültige Schlüsse ziehen, sollten wir die Sensoren an anderen Stellen anbringen und die Messung über mehrere Wochen wiederholen, damit zufällige Schwankungen keine Rolle mehr spielen. Außerdem möchte ich vorschlagen, dass wir die Daten jeden Abend sichern und in einer gemeinsamen Tabelle festhalten, damit alle Beteiligten jederzeit den aktuellen Stand nachvollziehen können. Im zweiten Teil der Besprechung geht es um die Planung für das kommende Quartal. Das Team hat sich darauf geeinigt, zuerst die Benutzeroberfläche zu überarbeiten und danach die Geschwindigkeit der Verarbeitung zu verbessern, weil viele Rückmeldungen genau diese beiden Punkte betreffen. Es ist wichtig, dass wir dabei die Zuverlässigkeit nicht aus den Augen verlieren, denn ein Werkzeug, das gelegentlich falsche Wörter anzeigt, verliert. sehr schnell das Vertrauen der Menschen, die damit arbeiten. Deshalb werden wir jede Änderung zuerst mit echten Aufnahmen prüfen und erst dann freigeben. wenn die Messwerte eindeutig besser sind als vorher.",
+    "alignment": [],
+    "wer": 0.0,
+    "cer": 0.0,
+    "segments": 46,
+    "duplicate_ngrams": [],
+    "gaps_over_1_2s": [
+     1.77,
+     1.74,
+     1.77,
+     1.74,
+     1.77,
+     1.76,
+     1.8
+    ],
+    "chunks": 72,
+    "reconcile_dropped_words": 26,
+    "rejections": {
+     "tier2.no_speech": 4
+    },
+    "rtf_p50": 0.227
+   }
+  ]
+ }
+]
