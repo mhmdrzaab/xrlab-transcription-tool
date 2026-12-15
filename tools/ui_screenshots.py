@@ -231,14 +231,6 @@ def main() -> int:
         conversation(w, lines)
         return w
 
-    def s16_forum12(th, size):
-        s = settings(th, speakers=3, view="preview", tab=2)
-        s.appearance.theme = "forum12"
-        w, be = window(s, size)
-        ready(w, be, rec=True)
-        conversation(w, [SCRIPT[0], SCRIPT[2], SCRIPT[3], SCRIPT[4]])
-        return w
-
     def s17_passages(th, size):
         s = settings(th, speakers=2, view="preview", tab=1)
         s.display.layout = "shared"
@@ -266,8 +258,8 @@ def main() -> int:
 
     states = [s01_loading, s02_ready, s03_calibrating, s04_conversation, s05_pending_failed, s06_translation_off,
               s07_input_tab, s08_appearance_tab, s09_display_tab, s10_translation_tab, s11_toasts, s12_cpu,
-              s13_input_test, s15_four_speakers_plex, s16_forum12, s17_passages, s18_landscape, s19_arrival]
-    audience_shots = {"s09_display_tab", "s16_forum12", "s17_passages", "s18_landscape"}
+              s13_input_test, s15_four_speakers_plex, s17_passages, s18_landscape, s19_arrival]
+    audience_shots = {"s09_display_tab", "s17_passages", "s18_landscape"}
     extra = []
     if args.only:
         states = [s for s in states if any(k in s.__name__ for k in args.only.split(","))]

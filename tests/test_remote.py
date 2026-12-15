@@ -11,6 +11,7 @@ import config
 from src import languages
 from src.gui.app_qt import make_app
 from src.gui.backend import CALIBRATING, READY, RECORDING
+from src.gui.theme import tokens
 from src.gui.main_window import MainWindow
 from tools.ui_simulator import SimBackend
 
@@ -85,19 +86,19 @@ def test_commands_reach_the_app(win):
 
 def test_phone_follows_theme_and_sets_audience_options(win):
     st = json.loads(req(win, "/api/state").read())
-    assert st["palette"]["bg"] and len(st["themes"]) == 4 and st["settings"]["theme"] == "dark"
-    req(win, "/api/cmd", data={"cmd": "set", "key": "theme", "value": "forum12"})
+    assert st["palette"]["bg"] and len(st["themes"]) == 3 and st["settings"]["theme"] == "dark"
+    req(win, "/api/cmd", data={"cmd": "set", "key": "theme", "value": "light"})
     req(win, "/api/cmd", data={"cmd": "set", "key": "orientation", "value": "landscape"})
     req(win, "/api/cmd", data={"cmd": "set", "key": "names", "value": False})
     req(win, "/api/cmd", data={"cmd": "set", "key": "layout", "value": "evil"})        # not an allowed value
     req(win, "/api/cmd", data={"cmd": "set", "key": "remote_key", "value": "x"})       # not an allowed key
     pump(0.6)
     s = win.settings
-    assert (s.appearance.theme, s.display.orientation, s.display.speaker_names) == ("forum12", "landscape", False)
+    assert (s.appearance.theme, s.display.orientation, s.display.speaker_names) == ("light", "landscape", False)
     assert s.display.layout == "flow" and s.remote_key != "x"
-    assert win.appearance_panel.theme.buttons["forum12"].isChecked()                 # PC controls follow
+    assert win.appearance_panel.theme.buttons["light"].isChecked()                 # PC controls follow
     st = json.loads(req(win, "/api/state").read())
-    assert st["palette"]["accent"].upper() == "#C2126A"
+    assert st["palette"]["accent"].upper() == tokens.ACCENTS["red"][3]
 
 
 def test_prepare_session_and_speakers_from_the_phone(win):
@@ -107,14 +108,14 @@ def test_prepare_session_and_speakers_from_the_phone(win):
     st = json.loads(req(win, "/api/state").read())
     assert st["can_edit_inputs"] and st["inputs"] and len(st["speaker_setup"]) == 1
     send = lambda **c: req(win, "/api/cmd", data=c)
-    send(cmd="new_session", title="  Forum12   Tag 2 – Panel ")
+    send(cmd="new_session", title="  Conference   Day 2 – Panel ")
     send(cmd="speaker_add")
     pump(0.5)
     s = win.settings
-    assert s.session_title == "Forum12 Tag 2 – Panel" and win.session_panel.title_edit.text() == s.session_title
+    assert s.session_title == "Conference Day 2 – Panel" and win.session_panel.title_edit.text() == s.session_title
     assert win.canvas.view.model().rowCount() == 0 and win.audience_model.passages == []
     assert len(s.speakers) == 2 and len(win.input_panel.cards) == 2
-    send(cmd="speaker", index=1, field="name", value="Fredrik Hellberg")
+    send(cmd="speaker", index=1, field="name", value="Alex Example")
     send(cmd="speaker", index=1, field="language", value=B)
     send(cmd="speaker", index=1, field="target", value=None)
     send(cmd="speaker", index=1, field="color", value="pink")
@@ -125,21 +126,21 @@ def test_prepare_session_and_speakers_from_the_phone(win):
     send(cmd="speaker", index=1, field="language", value="xx")           # ignored: unknown language
     pump(0.6)
     sp = s.speakers[1]
-    assert (sp.name, sp.language, sp.target, sp.color, sp.source) == ("Fredrik Hellberg", B, None, "pink", "system")
+    assert (sp.name, sp.language, sp.target, sp.color, sp.source) == ("Alex Example", B, None, "pink", "system")
     assert s.speakers[0].channel == 1
-    assert win.input_panel.cards[1].name.text() == "Fredrik Hellberg"   # the PC card follows
+    assert win.input_panel.cards[1].name.text() == "Alex Example"   # the PC card follows
     st = json.loads(req(win, "/api/state").read())
-    assert st["speaker_setup"][1]["name"] == "Fredrik Hellberg" and st["speaker_setup"][1]["input"] == "system"
+    assert st["speaker_setup"][1]["name"] == "Alex Example" and st["speaker_setup"][1]["input"] == "system"
     # while listening: names may change, inputs and the speaker count may not, no new session
     send(cmd="start")
     pump(0.5)
     send(cmd="speaker", index=1, field="input", value=st["inputs"][0]["key"])
     send(cmd="speaker_remove", index=1)
     send(cmd="new_session", title="x")
-    send(cmd="speaker", index=1, field="name", value="F. Hellberg")
+    send(cmd="speaker", index=1, field="name", value="A. Example")
     pump(0.5)
     assert s.speakers[1].source == "system" and len(s.speakers) == 2 and s.session_title != "x"
-    assert s.speakers[1].name == "F. Hellberg"
+    assert s.speakers[1].name == "A. Example"
     send(cmd="stop")
     pump(0.5)
     send(cmd="speaker_remove", index=1)

@@ -67,7 +67,7 @@ def key(w, k, mod=Qt.KeyboardModifier.NoModifier):
 
 
 # ---------------------------------------------------------------- accessibility
-@pytest.mark.parametrize("th", ["dark", "light", "forum12", "custom:dark", "custom:light"])
+@pytest.mark.parametrize("th", ["dark", "light", "custom:dark", "custom:light"])
 @pytest.mark.parametrize("accent", list(tokens.ACCENTS) + ["#FFEE00", "#0000FF", "#FF00FF", "#777777", "#101010"])
 def test_wcag_aa_contrast(th, accent):
     """Every theme, every preset accent and some awkward custom colours stay readable."""
@@ -298,22 +298,6 @@ def test_all_flow_options_render(win):
                                                    f"Option {key} = {value}.", time.time() % 100, None))
             pump(30)
             win.preview_view.grab()            # must paint without errors
-
-
-def test_forum12_themes_the_whole_app_and_only_colours(win):
-    a, d = win.settings.appearance, win.settings.display
-    win.apply_setting("appearance.theme", "forum12")
-    pump()
-    assert theme().resolved == "dark" and theme().hex("glow-b") == tokens.FORUM12_GLOW_B
-    assert theme().hex("accent") == tokens.ACCENTS["magenta"][0]
-    sheet = QApplication.instance().styleSheet()
-    assert tokens.FORUM12["surface"] in sheet and tokens.FORUM12["bg"] in sheet   # control panel too
-    assert (a.accent, a.caption_font, d.title) == ("red", "", "")           # nothing else touched
-    win.select_tab(2)
-    assert not win.appearance_panel.custom_box.isVisible()                    # accent choice only in Custom
-    win.apply_setting("appearance.theme", "dark")
-    pump()
-    assert theme().hex("accent") == tokens.DARK["accent"]
 
 
 def test_custom_theme_any_colour_on_either_base(win):

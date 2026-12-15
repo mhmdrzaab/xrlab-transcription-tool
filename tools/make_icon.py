@@ -1,6 +1,6 @@
 """Draw the app icon: voice becoming text.
 
-A dark rounded tile with the app's red light (top-left) and the Forum12 violet light (bottom-right). On it,
+A dark rounded tile with the app's red light (top-left) and a blue-violet light (bottom-right). On it,
 sound-wave bars on the left flow into three lines of text on the right; the first text line is red, the
 accent of the app. Every size is drawn as vector art at that size (crisp at 16 px), then packed into one
 multi-size .ico (PNG entries, Windows Vista+).

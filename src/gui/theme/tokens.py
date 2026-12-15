@@ -76,32 +76,8 @@ ACCENTS = {
     "teal":   ("#0F8A85", "#4FD6CF", "#06403E", "#0E7C77", "#0B6A66", "#C2ECEA"),
 }
 
-# Forum12: the poster palette for the WHOLE interface - violet-black surfaces, magenta accent, blue-violet light
-FORUM12 = dict(DARK)
-FORUM12.update({
-    "bg": "#08050D",
-    "surface": "#110B1A",
-    "elevated": "#1B1228",
-    "border": "#2B1F3D",
-    "border-strong": "#43315C",
-    "text": "#F4EEFA",
-    "text-2": "#B9ADC9",
-    "text-muted": "#A091B6",
-    "accent": "#C2126A",
-    "accent-hover": "#D82A80",
-    "accent-fg": "#FF5CB5",
-    "accent-soft": "rgba(194,18,106,0.20)",
-    "accent-text": "#FFFFFF",
-    "glow-a": "#6E0B4A",
-    "glow-b": "#2C2E96",
-    "rec": "#C2126A",
-    "danger": "#FF6B9A",
-    "selection": "rgba(194,18,106,0.26)",
-})
-FORUM12_GLOW_B = FORUM12["glow-b"]
-
 PALETTES = {"dark": DARK, "light": LIGHT}
-THEME_BASE = {"dark": "dark", "light": "light", "forum12": "dark"}     # custom: chosen base
+THEME_BASE = {"dark": "dark", "light": "light"}     # custom: chosen base
 
 
 def base_of(theme_name: str, custom_base: str = "dark") -> str:
@@ -154,9 +130,7 @@ def speaker_hex(color: str, mic_id: int, theme_name: str) -> str:
 
 def palette(theme_name: str, accent: str = "red", custom_base: str = "dark") -> dict:
     """Full palette for a theme. Dark and Light use the red accent; Custom takes `accent` (preset or hex)
-    on the chosen base; Forum12 is fixed."""
-    if theme_name == "forum12":
-        return dict(FORUM12)
+    on the chosen base."""
     base = base_of(theme_name, custom_base)
     p = dict(PALETTES[base])
     acc, fg, glow = accent_set(accent if theme_name == "custom" else "red", base)

@@ -16,7 +16,7 @@ MAX_SPEAKERS = 8
 SOURCE_KINDS = ("mic", "system", "app")
 TARGET_AUTO = "auto"       # speaker target = the other side of the session pair (interpreter mode)
 LANG_AUTO = "auto"         # speaker language detected per utterance among the installed languages (de / en)
-THEMES = ("dark", "light", "forum12", "custom")
+THEMES = ("dark", "light", "custom")
 ACCENT_PRESETS = ("red", "blue", "green", "violet", "magenta", "amber", "teal")
 CAPTION_PX_RANGE = (16, 120)
 AUDIENCE_STYLES = ("rolling", "stream", "teleprompter", "still")
@@ -87,7 +87,7 @@ class LanguageSettings:
 
 @dataclass
 class AppearanceSettings:
-    theme: str = "dark"                 # dark | light | forum12 (the poster palette) | custom
+    theme: str = "dark"                 # dark | light | custom
     accent: str = "red"                 # custom theme: preset name or "#RRGGBB" (dark / light use red)
     custom_base: str = "dark"           # custom theme: dark | light
     glow: int = 70                      # audience background light, 0..100
@@ -174,6 +174,8 @@ class Settings:
         a = self.appearance
         if a.theme == "system":                         # removed option: Dark is the projection default
             a.theme = "dark"
+        if a.theme == "forum12":                        # event theme (tag forum12-edition): closest look
+            a.theme, a.custom_base, a.accent = "custom", "dark", "magenta"
         if a.theme in ("dark", "light") and a.accent != "red":
             a.theme, a.custom_base = "custom", a.theme  # an accent other than red now lives in Custom
         if a.theme not in THEMES:

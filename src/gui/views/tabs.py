@@ -675,7 +675,7 @@ class AppearancePanel(Panel):
                          "The theme colours this window, the audience screen and the phone panel together.")
         a = win.settings.appearance
         sec = self.section("appearance.theme", "Theme", True)
-        self.theme = Segmented([("dark", "Dark"), ("light", "Light"), ("forum12", "Forum12"), ("custom", "Custom")],
+        self.theme = Segmented([("dark", "Dark"), ("light", "Light"), ("custom", "Custom")],
                                a.theme, name="Theme")
         self.theme.changed.connect(lambda v: (win.apply_setting("appearance.theme", v), self._custom_state()))
         sec.add(self.theme)
@@ -725,7 +725,6 @@ class AppearancePanel(Panel):
 
     NOTES = {"dark": "Black canvas with a red accent: the highest contrast for projection.",
              "light": "Light canvas with a red accent, for bright rooms.",
-             "forum12": "The poster palette: violet-black surfaces, magenta accent, blue-violet light.",
              "custom": "Your own accent colour on a dark or light base."}
 
     def sync(self):
@@ -752,12 +751,12 @@ class SessionPanel(Panel):
         s = win.settings
         sec = self.section("session.files", "Recording & files", True)
         self.title_edit = QLineEdit(s.session_title)
-        self.title_edit.setPlaceholderText("e.g. Forum12 Tag 1 – Fredrik Hellberg")
+        self.title_edit.setPlaceholderText("e.g. Conference Day 1 – Keynote")
         self.title_edit.setAccessibleName("Session title")
         self.title_edit.editingFinished.connect(lambda: win.apply_setting("session_title",
                                                                           self.title_edit.text().strip()))
         sec.add(field("Session title", self.title_edit,
-                      "Optional. Becomes part of the folder name: 2026-11-27_0915_Forum12-Tag-1 …"))
+                      "Optional. Becomes part of the folder name: 2026-11-27_0915_Conference-Day-1 …"))
         self.new_btn = QPushButton("New session")
         self.new_btn.setProperty("kind", "outline")
         self.new_btn.setToolTip("Empty transcript and audience screen, ready for the next talk under the title "

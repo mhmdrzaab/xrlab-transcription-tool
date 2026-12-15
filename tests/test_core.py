@@ -82,17 +82,17 @@ def test_raw_recorder_is_playable_and_crash_safe(tmp_path):
 
 def test_session_folder_layout(tmp_path):
     from src.core.session import Session, list_sessions
-    s = Session(tmp_path, Stats(), save_raw_audio=True, title="Forum12 Tag 1", info={"speakers": [{"name": "Anna"}]})
+    s = Session(tmp_path, Stats(), save_raw_audio=True, title="Conference Day 1", info={"speakers": [{"name": "Anna"}]})
     s.raw_writer(0, "Anna").write_native(np.zeros(4800, np.float32), 48000)
     s.close({"words": 12})
     f = s.folder
-    assert f.name.endswith("_Forum12-Tag-1")
+    assert f.name.endswith("_Conference-Day-1")
     assert (f / "README.txt").exists() and (f / "transcript").is_dir() and (f / "data").is_dir()
     assert (f / "audio" / "01_Anna.wav").exists()
     info = json.loads((f / "session_info.json").read_text(encoding="utf-8"))
-    assert info["title"] == "Forum12 Tag 1" and info["duration_s"] is not None and info["counts"]["words"] == 12
+    assert info["title"] == "Conference Day 1" and info["duration_s"] is not None and info["counts"]["words"] == 12
     rows = list_sessions(tmp_path)
-    assert rows[0]["title"] == "Forum12 Tag 1" and rows[0]["speakers"] == ["Anna"]
+    assert rows[0]["title"] == "Conference Day 1" and rows[0]["speakers"] == ["Anna"]
 
 
 def test_reader_tolerates_truncated_last_line(tmp_path):

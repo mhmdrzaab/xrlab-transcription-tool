@@ -690,7 +690,7 @@ class MainWindow(QMainWindow):
             # the phone page takes the app's look and offers the same audience / theme choices
             "palette": {k: theme().hex(k) for k in self.REMOTE_PALETTE},
             "dark": theme().resolved == "dark",
-            "themes": [{"key": k, "name": k.capitalize() if k != "forum12" else "Forum12",
+            "themes": [{"key": k, "name": k.capitalize(),
                         "bg": tokens.palette(k, s.appearance.accent, s.appearance.custom_base)["bg"],
                         "accent": tokens.palette(k, s.appearance.accent, s.appearance.custom_base)["accent"],
                         "glow": tokens.palette(k, s.appearance.accent, s.appearance.custom_base)["glow-b"]}
